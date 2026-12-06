@@ -1,0 +1,33 @@
+.group-page{padding-block:1.5rem 3rem;max-width:760px}.group-panel{background:#fff;border:1px solid #cbdad2;border-radius:1rem;padding:clamp(1rem,4vw,1.5rem);margin-block:1rem}.group-panel form,.group-panel label{display:grid;gap:.35rem}.group-panel form{gap:.7rem}.group-panel h2{margin-block:0 .75rem}.group-panel a,.group-page a{color:#165746}.group-page nav a{color:inherit}.group-panel li{margin-block:.45rem}.group-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.group-panel input,.group-panel select,.group-panel textarea{min-width:0;width:100%;box-sizing:border-box}.group-panel .links{margin-block:.6rem}.group-panel article{padding-block:1rem;border-top:1px solid #dce7df}.group-panel article img{display:block;max-width:100%;max-height:20rem;border-radius:.7rem}.group-panel canvas{width:min(100%,200px);height:auto;image-rendering:pixelated;margin-top:.5rem}.group-page [hidden]{display:none!important}#group-status:not(:empty){background:#e9f3ed;padding:.7rem;border-radius:.5rem}#group-album form{margin-bottom:1rem}
+
+.group-page .group-resume-cta:not([hidden]){
+ display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+ min-height:44px;padding:.45rem .9rem;border:1px solid #176247;border-radius:12px;
+ background:#176247;color:#fff;font-weight:700;text-decoration:none;
+ box-shadow:0 3px 9px #123e292e
+}
+.group-page .group-resume-cta:hover{background:#104d37;border-color:#104d37;color:#fff}
+.group-page .group-resume-cta:focus-visible{outline:2px solid #176247;outline-offset:3px}
+.group-resume-icon{display:grid;place-items:center;width:1.55rem;height:1.55rem;border-radius:50%;background:#ffffff24;font-size:1.15em;line-height:1}
+
+button.group-delete {
+ margin: .65rem;
+ padding: .4rem .85rem;
+ border: 1px solid #b63d32;
+ border-radius: 10px;
+ background: #fff4f2;
+ color: #972c23;
+ cursor: pointer;
+}
+button.group-delete:disabled { opacity: .6; cursor: wait; }
+
+#group-delete-dialog {
+ width: min(28rem, calc(100% - 2rem));
+ padding: 1.25rem;
+ border: 1px solid #dce6df;
+ border-radius: 16px;
+ color: #203a31;
+}
+#group-delete-dialog::backdrop { background: #162c2480; }
+#group-delete-error { color: #972c23; }
+#group-delete-error:empty { display: none; }

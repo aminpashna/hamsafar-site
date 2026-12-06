@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><script src="/api-origin.js"></script>
+<link rel="stylesheet" href="/styles-248c4003c4.css">
+<script src="./shared/page-loading.js"></script>
+<link rel="preload" href="./fonts/IRANSansWeb.woff2" as="font" type="font/woff2" crossorigin>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>برنامه‌ریز سفر | همسفر</title>
+
+<link rel="modulepreload" href="/assets/js/workspace-6FRWO5HC.js">
+<link rel="modulepreload" href="/assets/js/roadtrip-72GATTK4.js">
+
+
+<link rel="stylesheet" href="./vendor/leaflet/leaflet.css"><link rel="stylesheet" href="/styles-f119fe4895.css">
+
+
+
+
+
+<link rel="preload" href="./fonts/IRANSansWeb_Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="./hamsafar-symbol.png">
+<link rel="apple-touch-icon" href="./hamsafar-symbol.png">
+</head>
+<body>
+<div id="hamsafar-page-loader" aria-label="بارگذاری همسفر">
+  <div class="page-loader-brand"><img loading="lazy" decoding="async" src="./hamsafar-symbol.png" alt="" width="56" height="56"><span>همسفر</span></div>
+  <span class="page-loader-spinner" aria-hidden="true"></span>
+  <p id="page-loader-message" role="status" aria-live="polite">در حال آماده‌سازی همسفر…</p>
+  <div id="page-loader-recovery" hidden>
+    <button id="page-loader-retry" type="button">تلاش دوباره</button>
+    <button id="page-loader-continue" type="button">نمایش صفحهٔ فعلی</button>
+  </div>
+</div>
+
+<header><nav class="wrap"><a href="./" class="hamsafar-logo-link"><span class="hamsafar-logo-symbol" aria-hidden="true"><img loading="lazy" decoding="async" src="./hamsafar-logo-pin-v2.png" alt="" width="2160" height="720" decoding="async"></span><span class="hamsafar-logo-name">همسفر</span></a><a href="./manual-trip.html">ساخت برنامه سفر درون‌شهری</a><a href="./group-trip.html">سفرهای من</a><a href="./my-companions.html">سفرهایی که به آن دعوت شده‌ام</a><a href="./guides.html">مسیرهای دارای راهنمای VIP متخصص مجموعه</a><a href="./experiences.html#trip-experiences">سفرهایی که دیگران تجربه کرده‌اند</a><a href="./city.html">گردش در شهر</a><a href="./my-guests.html">همراهان من</a></nav></header>
+<div class="hero home-hero">
+<picture class="home-hero-photo"><img loading="lazy" decoding="async" src="./photos/home-roadtrip-original.webp" width="1500" height="844" alt="تصویرسازی ماشین نارنجی در جاده، میان گل‌های آفتابگردان" fetchpriority="high" decoding="async"></picture>
+<div class="wrap"><h1>برنامهٔ سفرت را بچین</h1><p>از اولین توقف تا آخرین شب اقامت.</p><button id="sample" type="button">امتحان با مسیر تهران تا شیراز</button></div>
+</div>
+<main class="wrap">
+<p id="site-notice" class="hint site-notice" role="status" hidden></p>
+<details id="planner-editor" class="planner-editor" open><summary><span>مسیر و جزئیات سفر</span></summary><div class="planner-editor-body">
+<details id="taste-section" class="go-section"><summary>سلیقهٔ سفر من</summary>
+<p class="hint">این انتخاب‌ها و نظرهایی که بعد از سفر ثبت می‌کنی، پیشنهادهای بعدی را شخصی‌تر می‌کنند. اطلاعات روی همین دستگاه می‌ماند.</p>
+<form id="taste-form"><div class="fields">
+<label>نام<input name="name" maxlength="45" autocomplete="given-name"></label>
+<label>معمولاً با چه کسانی؟<select name="group"><option value="family">خانواده</option><option value="friends">دوستان</option><option value="couple">دونفره</option><option value="solo">تنها</option></select></label>
+<label>حال‌وهوای دلخواه<select name="mood"><option value="any">متنوع</option><option value="nature">طبیعت‌گردی</option><option value="quiet">آرام و خلوت</option><option value="history">تاریخی و فرهنگی</option></select></label>
+<label>مدت معمول سفر<select name="days"><option value="1">یک‌روزه</option><option value="2">دو روز و یک شب</option></select></label>
+<label>مسیر کوتاه‌تر را ترجیح می‌دهی؟<select name="near"><option value="no">فرقی ندارد</option><option value="yes">بله</option></select></label>
+<label>بودجهٔ معمول گروه (میلیون تومان)<input name="budget" inputmode="decimal" placeholder="اختیاری؛ مثلاً ۱۵"></label>
+<label>تعداد معمول مسافر<input name="travelers" type="number" min="1" max="50" value="2"></label>
+<label>ترکیب همراهان<select name="party"><option>بزرگسال</option><option>خانواده با کودک</option><option>همراه سالمند</option></select></label>
+<label>ریتم دلخواه<select name="pace"><option value="balanced">متعادل</option><option value="light">سبک</option><option value="full">پُرگردش</option></select></label>
+<label>روش معمول سفر<select name="transport"><option value="road">جاده‌ای</option><option value="plane">هواپیما</option><option value="train">قطار</option><option value="bus">اتوبوس</option><option value="ferry">کشتی</option><option value="mixed">ترکیبی</option></select></label>
+<label>رانندگی روزانهٔ دلخواه (ساعت)<input name="hours" type="number" min="1" max="12" value="5"></label>
+<label>اقامت دلخواه<select name="lodging"><option>هر نوع اقامتگاه</option><option>هتل</option><option>بوم‌گردی</option><option>ویلا</option></select></label>
+<label>غذای دلخواه<select name="food"><option>غذای محلی</option><option>غذای خانگی و پیک‌نیک</option><option>رستوران</option><option>فست‌فود</option></select></label>
+</div><div class="links"><button class="primary">ذخیرهٔ سلیقه</button><button id="taste-apply" type="button">اعمال سلیقه در فرم سفر</button><button id="taste-forget" type="button">پاک‌کردن سلیقه و بازخوردها</button></div></form>
+<p id="taste-memory" class="hint"></p><p id="taste-status" role="status"></p></details>
+<form id="road-form" novalidate>
+<input type="hidden" name="readyPackage"><input type="hidden" name="readyServices">
+<button id="restore-plan" type="button" hidden>باز کردن سفر ذخیره‌شده</button>
+<fieldset><legend>مسیر و تاریخ</legend>
+<div class="fields">
+<label>مبدأ<input name="origin" required maxlength="60" value="تهران"></label>
+<label>مقصد<input name="destination" required maxlength="60" placeholder="مثلاً شیراز"></label>
+<label>روز شروع<input name="start" type="date" required></label>
+<label>روز پایان<input name="end" type="date" required></label>
+<label>چند روز در مقصد اصلی می‌مانی؟<select name="destinationDays" required aria-describedby="destination-days-hint"><option value="">تعداد روز را انتخاب کن</option><option value="1">۱ روز</option><option value="2">۲ روز</option><option value="3">۳ روز</option><option value="4">۴ روز</option><option value="5">۵ روز</option><option value="6">۶ روز</option><option value="7">۷ روز</option><option value="8">۸ روز</option><option value="9">۹ روز</option><option value="10">۱۰ روز</option><option value="11">۱۱ روز</option><option value="12">۱۲ روز</option><option value="13">۱۳ روز</option><option value="14">۱۴ روز</option><option value="15">۱۵ روز</option><option value="16">۱۶ روز</option><option value="17">۱۷ روز</option><option value="18">۱۸ روز</option><option value="19">۱۹ روز</option><option value="20">۲۰ روز</option><option value="21">۲۱ روز</option><option value="22">۲۲ روز</option><option value="23">۲۳ روز</option><option value="24">۲۴ روز</option><option value="25">۲۵ روز</option><option value="26">۲۶ روز</option><option value="27">۲۷ روز</option><option value="28">۲۸ روز</option><option value="29">۲۹ روز</option><option value="30">۳۰ روز</option></select></label>
+<p class="hint" id="destination-days-hint">روز رسیدن به مقصد را هم حساب کن. توقف کوتاه بین راه در برنامهٔ همان روز جا می‌گیرد.</p>
+<label>روش سفر<select name="transport"><option value="road">جاده‌ای</option><option value="plane">هواپیما</option><option value="train">قطار</option><option value="bus">اتوبوس</option><option value="ferry">کشتی</option><option value="mixed">ترکیبی</option></select></label>
+<label id="transport-out-field" hidden>وسیلهٔ رفت<select name="transportOut"><option value="road">جاده‌ای</option><option value="plane">هواپیما</option><option value="train">قطار</option><option value="bus">اتوبوس</option><option value="ferry">کشتی</option></select></label>
+<label id="transport-back-field" hidden><span id="transport-back-label">وسیلهٔ برگشت</span><select name="transportBack"><option value="road">جاده‌ای</option><option value="plane">هواپیما</option><option value="train" selected>قطار</option></select></label>
+<label id="transport-via-field" hidden>شهر تغییر وسیله<input name="transportVia" maxlength="60" placeholder="مثلاً اصفهان"></label>
+<label>نوع سفر<select name="tripType"><option value="round">رفت و برگشت</option><option value="oneway">یک‌طرفه</option></select></label>
+<label>ساعت شروع روز<input name="departure" type="time" value="08:00" required></label>
+<label>ریتم برنامه<select name="pace"><option value="balanced">متعادل</option><option value="light">سبک، با توقف کوتاه</option><option value="full">پُرگردش، اگر وقت برسد</option></select></label>
+<label id="road-hours-field">حداکثر رانندگی در روز (ساعت)<input name="hours" type="number" required min="1" max="12" value="5"></label>
+</div></fieldset>
+<fieldset id="road-stops-field"><legend>توقف‌های بین راه</legend>
+<div class="fields">
+<label>انتخاب توقف‌ها<select name="stopMode"><option value="manual">خودم شهرهای بین راه را می‌نویسم</option><option value="auto">بین راه رو بلد نیستم، خودت انتخاب کن</option></select></label>
+<label id="return-route-field">مسیر برگشت<select name="returnMode"><option value="same">همان مسیر رفت</option><option value="different">مسیر جدید و متفاوت</option></select></label>
+<label id="stop-count-field" hidden>چند توقف در هر مسیر؟<select name="stopCount"><option value="1">یک توقف</option><option value="2" selected>دو توقف</option><option value="3+">سه توقف یا بیشتر</option></select></label>
+<label id="outbound-field">توقف‌های رفت<input name="outbound" maxlength="250" placeholder="مثلاً کاشان، اصفهان"></label>
+<label id="return-field">توقف‌های برگشت<input name="inbound" maxlength="250" placeholder="مثلاً یاسوج، اصفهان"></label>
+</div>
+<p class="hint" id="manual-stops-hint">اسم شهرها را به ترتیب و با ویرگول جدا کن. جای خالی یعنی بدون توقف. اگر مسیر برگشت متفاوت است، شهرهای برگشت را هم به ترتیب وارد کن.</p>
+<label id="auto-route-field" hidden>پیشنهاد مسیر بین مبدأ و مقصد<select name="autoRoute"></select></label>
+<p class="hint auto-stops-preview" id="auto-stops-preview" role="status" hidden></p>
+</fieldset>
+<fieldset><legend>همراهان و بودجه</legend>
+<div class="fields">
+<label>نام برگزارکننده<input name="organizerName" maxlength="60" autocomplete="given-name" placeholder="نام تو برای همسفرها"></label>
+<label>تعداد مسافر<input name="travelers" type="number" min="1" max="50" required value="2"></label>
+<label>ترکیب گروه<select name="party"><option>بزرگسال</option><option>خانواده با کودک</option><option>همراه سالمند</option></select></label>
+<label id="road-vehicle-field">وسیلهٔ سفر<select name="vehicle"><option>خودروی شخصی</option><option>خودروی اجاره‌ای</option><option>ون</option></select></label>
+<label>اقامت دلخواه<select name="lodging"><option>هر نوع اقامتگاه</option><option>هتل</option><option>بوم‌گردی</option><option>ویلا</option></select></label>
+<label>غذای دلخواه<select name="food"><option>غذای محلی</option><option>غذای خانگی و پیک‌نیک</option><option>رستوران</option><option>فست‌فود</option></select></label>
+<label>بودجهٔ کل گروه (میلیون تومان)<input name="budget" inputmode="decimal" placeholder="مثلاً ۳۰"></label>
+</div></fieldset>
+<details class="planner-preferences">
+<summary>ترجیحات، مقایسهٔ روش سفر و خدمات</summary>
+<div class="planner-preferences-content">
+<details class="go-section" id="plan-ai"><summary>ارتباط با هوش مصنوعی</summary>
+<p>خواسته‌هایی را که در تب‌ها پیدا نمی‌کنی، اینجا بنویس یا در گفت‌وگو اضافه کن. برای گزینه‌هایی که دستیار تشخیص می‌دهد، خواستهٔ تو بر انتخاب‌های تب‌ها اولویت دارد.</p>
+<label>خواسته‌های ویژهٔ سفر<textarea name="priorityNotes" rows="3" maxlength="1000" placeholder="مثلاً سفر سبک باشه، بوم‌گردی می‌خوام و بودجه‌مون ۲۰ میلیون تومنه."></textarea></label>
+<button id="plan-chat-toggle" type="button" aria-controls="plan-chat" aria-expanded="false">شروع گفت‌وگو با چت‌بات همسفر</button>
+<div id="plan-chat" hidden><ul id="plan-chat-log" class="planner-chat-log" role="log"></ul>
+<label>پیام تو<input id="plan-chat-message" maxlength="220" autocomplete="off"></label>
+<button id="plan-chat-send" type="button">ارسال و افزودن به خواسته‌ها</button>
+<p class="hint">این دستیار فعلاً با گزینه‌های شناخته‌شدهٔ برنامه‌ریز کار می‌کند. بقیهٔ درخواست‌ها در یادداشت برنامه می‌مانند.</p></div>
+</details>
+<details id="trip-idea" class="go-section"><summary>چه سفری تو ذهنته؟</summary>
+<label class="travel-prompt">توضیح سفر دلخواه
+<textarea name="prompt" rows="3" maxlength="400" placeholder="مثلاً دو روز وقت دارم، با خانواده می‌رم، جای خلوت نزدیک تهران می‌خوام و تا ۸ میلیون بودجه دارم."></textarea></label>
+<p class="hint">اگر هنوز مقصدی نداری، همین توضیح برای پیشنهاد سفر کوتاه از تهران کافی است. برای برنامهٔ روزبه‌روز، مسیر و تاریخ را وارد کن.</p>
+</details>
+<details class="go-section booking-choice"><summary>هماهنگی و رزرو خدمات سفر</summary>
+<div class="ready-callout">
+<label><input type="checkbox" name="bookAll" value="yes"> می‌خوای همه‌چیز رو از قبل برات رزرو کنم و تو فقط لذت ببری؟</label>
+<p class="hint">تیک بزن تا همهٔ خدمات در درخواست رزرو انتخاب شوند. اگر تیک نزنی، بعد از دیدن برنامه می‌توانی موردی درخواست بدهی یا بدون رزرو ادامه بدهی.</p>
+</div>
+</details>
+<label class="travel-notes">توضیحات اضافه <span class="hint">(اختیاری)</span>
+<textarea name="notes" rows="3" maxlength="800" placeholder="مثلاً بچهٔ کوچک همراهمونه، صبح زود راه نمی‌افتیم یا دوست داریم برای ناهار توقف کنیم."></textarea></label>
+<details id="travel-comparison">
+<summary>کدام شیوهٔ سفر برای من بهتر است؟</summary>
+<p class="hint">مسیر رفت را مقایسه کن. زمان هر گزینه را از درِ مبدأ تا درِ مقصد، همراه انتظار، استراحت و جابه‌جایی وارد کن. هزینه‌ها را برای کل گروه در همین مسیر وارد کن. اگر ساعت حرکت گزینه را خالی بگذاری، ساعت شروع فرم استفاده می‌شود. ساعت رسیدن بر اساس ساعت مبدأ محاسبه می‌شود.</p>
+<div class="fields">
+<label>اولویت این سفر<select data-priority><option value="balanced">متعادل</option><option value="fresh">سرحال رسیدن</option><option value="quick">زودتر رسیدن</option><option value="saving">هزینهٔ کمتر</option><option value="scenic">لذت مسیر</option></select></label>
+<label>آخرین ساعت رسیدن در همان روز (اختیاری)<input data-deadline type="time"></label>
+</div>
+<div data-options></div>
+<button type="button">مقایسهٔ گزینه‌ها</button>
+<div data-result aria-live="polite"></div>
+</details>
+</div></details>
+<label class="planner-venue-option"><input type="checkbox" name="hamsafarSelect" value="yes"><span><strong>مکان‌هایی که می‌روم را همسفر انتخاب و رزرو کند</strong><small>پیشنهاد رستوران و بوم‌گردی از فهرست داخلی همسفر، همراه جزئیات و نمایش روی نقشه. رزرو در نسخهٔ فعلی آزمایشی است و پرداختی انجام نمی‌شود.</small><a href="./venues.html">مشاهدهٔ رزرو در همسفر</a></span></label>
+<button type="submit" class="primary">برنامهٔ سفر را بساز</button>
+<p id="road-status" role="status"></p>
+</form></div></details>
+<section id="workspace-discover" class="workspace-discover" aria-labelledby="discover-title"><div class="section-title"><h2 id="discover-title">سفر بعدی از همین‌جا شروع می‌شود</h2><span>کشف کن، برنامه بچین، راه بیفت</span></div>
+<div class="discover-cards"><a class="discover-card" href="./travel-partners.html"><img loading="lazy" decoding="async" src="./photos/guide.webp" alt="" width="300" height="180"><strong>همیاران سفر</strong><span>مسیر بساز و مسافرها را همراهی کن</span></a><a class="discover-card" href="./suggestions.html"><img loading="lazy" decoding="async" src="./photos/roadtrip.webp" alt="" width="300" height="180"><strong>ساخت سفر</strong><span>برنامهٔ روزبه‌روز را خودت بساز؛ با کمک همسفر</span></a>
+<button class="discover-card" type="button" data-inspire="دو روز وقت دارم، جای خلوت و طبیعت نزدیک تهران می‌خواهم"><img loading="lazy" decoding="async" src="./photos/discover-nature.webp" alt="" width="300" height="180"><strong>یک نفس هوای تازه</strong><span>طبیعت و مسیرهای آرام</span></button>
+<a class="discover-card" href="./experiences.html#trip-experiences"><img loading="lazy" decoding="async" src="./photos/discover-stay.webp" alt="" width="300" height="180"><strong>سفرهایی که دیگران تجربه کرده‌اند</strong><span>مسیرها و توقف‌هایی که مسافران ثبت کرده‌اند</span></a>
+<a class="discover-card" href="./city.html"><img loading="lazy" decoding="async" src="./photos/discover-city.webp" alt="" width="300" height="180"><strong>یک روز در شهر</strong><span>گردش کوتاه، خاطرهٔ ماندگار</span></a>
+</div><section class="home-experience-section" id="home-experiences" aria-labelledby="home-experience-title"><div class="section-title"><h2 id="home-experience-title">تجربیات سفر</h2><a href="./experiences.html#trip-experiences">دیدن همهٔ تجربه‌ها</a></div><div id="home-experience-gallery" class="experience-masonry"></div></section></section>
+<section id="road-suggestions" hidden aria-labelledby="suggest-title"><h2 id="suggest-title">مقصدهای پیشنهادی</h2><p id="suggest-status" class="hint" role="status"></p><div class="style-grid" id="suggest-cards"></div></section>
+<dialog id="planner-cancel-dialog" aria-labelledby="planner-cancel-title">
+<h2 id="planner-cancel-title">لغو این سفر؟</h2>
+<p>با لغو این سفر می‌توانی برنامه‌ریزی جدیدی شروع کنی. سفر لغوشده در «سفرهای من» ذخیره می‌ماند.</p>
+<div class="links"><button type="button" id="planner-cancel-back" autofocus>بازگشت</button><button type="button" id="planner-cancel-confirm" class="primary">تأیید لغو سفر</button></div>
+<p id="planner-cancel-error" role="status"></p>
+</dialog>
+<section id="planner-session-status" class="go-section" hidden><p>سفر لغو شد. حالا می‌توانی سفر جدیدی برنامه‌ریزی کنی. سفر لغوشده در «سفرهای من» است.</p><p class="links"><a id="planner-archive">دیدن برنامه‌های سفر</a><a class="road-cta" href="./?new=1">برنامه‌ریزی سفر جدید</a></p></section>
+<p id="planner-view-status" role="status" hidden></p>
+<section id="road-result" hidden aria-labelledby="road-title">
+<div class="result-head"><div><h2 id="road-title"></h2><p id="road-summary"></p></div><div class="links"><button id="copy-live-plan" class="primary" type="button" hidden>ذخیره و ویرایش نسخهٔ من</button><button id="edit-itinerary" type="button">ویرایش برنامهٔ سفر</button><a id="edit-manual-trip" hidden>ویرایش برنامهٔ دستی</a><a id="edit-partner-trip" href="./travel-partners.html?resumeDesign=1#partner-designer" hidden>بازگشت به طراحی همیار</a><button id="share-live-plan" class="primary" type="button">اشتراک برنامهٔ زنده</button><button id="download" type="button">دریافت برنامهٔ سفر</button><button id="save-plan" type="button">نگه‌داشتن این سفر</button><button id="save-account-plan" type="button">ذخیره در حساب من</button><button id="download-offline" type="button">بستهٔ آفلاین سفر</button></div></div>
+<p id="save-status" class="hint" role="status"></p>
+<details id="planner-download-panel" hidden><summary>متن برنامه و دانلود</summary><a id="planner-download-file" download="hamsafar-trip.txt">دانلود فایل متنی</a><label>متن برنامه برای کپی<textarea id="planner-download-text" readonly rows="5"></textarea></label></details>
+<div id="planner-share-link" hidden><label>لینک مشاهدهٔ برنامه<input id="planner-share-url" readonly dir="ltr"></label><a id="planner-share-open" target="_blank" rel="noopener" hidden>باز کردن لینک</a><button id="planner-share-copy" type="button">کپی لینک</button><p id="planner-share-status" role="status"></p></div>
+<div class="trip-section-tabs" aria-label="بخش‌های سفر"><button type="button" data-trip-section="itinerary-panel" class="is-active">برنامهٔ روزانه</button><button type="button" data-trip-section="budget-section">بودجه <span class="subscriber-badge">ویژهٔ مشترکین</span></button><button type="button" data-trip-section="travel-services">خدمات سفر <span class="subscriber-badge">ویژهٔ مشترکین</span></button><button type="button" data-trip-section="companions-section">همسفرها</button></div>
+
+<section id="itinerary-panel" class="itinerary-panel"><div class="section-title"><h3>روزهای سفر</h3></div><nav id="day-nav" aria-label="رفتن به روز سفر"></nav><section id="trip-assistant" class="trip-assistant" aria-labelledby="trip-assistant-title">
+<div class="trip-assistant-heading"><span class="trip-assistant-avatar" aria-hidden="true">✦</span><div><h3 id="trip-assistant-title">سؤالی دربارهٔ سفرت داری؟</h3><p id="trip-assistant-context">از همسفر بپرس؛ با توجه به همین برنامه.</p></div><button id="trip-assistant-toggle" type="button" aria-controls="trip-assistant-body" aria-expanded="true">جمع کردن <span aria-hidden="true">⌃</span></button></div>
+<div id="trip-assistant-body">
+
+<div class="trip-assistant-context"><label>دربارهٔ<select id="trip-assistant-day" aria-label="محدودهٔ سؤال دربارهٔ سفر"><option value="all">کل سفر</option></select></label><button id="trip-assistant-clear" class="trip-assistant-textlink" type="button">گفتگوی تازه</button></div>
+<ol id="trip-assistant-log" class="trip-assistant-log" role="log" aria-label="گفتگو دربارهٔ برنامهٔ سفر" aria-live="polite" aria-relevant="additions" tabindex="0"></ol>
+<form id="trip-assistant-form" class="trip-assistant-form"><input id="trip-assistant-files" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,text/plain,text/markdown,text/csv,.jpg,.jpeg,.png,.webp,.pdf,.txt,.md,.csv" multiple hidden><ul id="trip-assistant-attachments" class="trip-assistant-attachments" aria-label="پیوست‌های انتخاب‌شده" hidden></ul><label class="sr-only" for="trip-assistant-question">سؤال یا درخواست تکمیلی دربارهٔ سفر</label><textarea id="trip-assistant-question" rows="2" maxlength="2000" placeholder="مثلاً چه جای دیدنی دیگری در مسیر پیشنهاد می‌دی؟" required></textarea><div class="trip-assistant-composer-actions"><span>برنامهٔ سفرت را می‌شناسم.</span><div class="trip-assistant-tools"><button id="trip-assistant-attach" type="button" class="trip-assistant-mic" aria-label="پیوست عکس یا فایل" title="پیوست عکس یا فایل" aria-describedby="trip-assistant-file-hint"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m8 13 7-7a3 3 0 0 1 4 4l-9 9a5 5 0 0 1-7-7l9-9M6 15l9-9"/></svg></button><button id="trip-assistant-mic" type="button" class="trip-assistant-mic" aria-label="شروع مکالمهٔ صوتی" title="شروع مکالمهٔ صوتی" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg></button><button id="trip-assistant-send" type="submit" class="trip-assistant-send">بپرس <span aria-hidden="true">↑</span></button></div></div></form>
+<p id="trip-assistant-voice-status" role="status" aria-live="polite" hidden></p>
+<p id="trip-assistant-file-hint" class="trip-assistant-file-hint">عکس، PDF، TXT، MD یا CSV · تا ۳ فایل؛ هر فایل ۴ و مجموع ۶ مگابایت. پیوست‌ها فقط همراه همین پیام برای بررسی ارسال می‌شوند ؛ محتوای فایل در تاریخچهٔ همسفر ذخیره نمی‌شود.</p>
+<div id="trip-assistant-suggestions" class="trip-assistant-suggestions" aria-label="پیشنهاد برای شروع گفتگو"></div><p id="trip-assistant-status" class="trip-assistant-status" role="status"></p>
+</div></section><ol id="timeline"></ol><label class="hint"><input id="offline-bookings" type="checkbox"> کدهای رزرو ذخیره‌شدهٔ این سفر هم در بستهٔ آفلاین باشند</label><p id="offline-status" class="hint" role="status"></p>
+<div id="trip-notes" hidden><h3>توضیحات اضافه</h3><p id="trip-notes-text"></p></div>
+<div id="day-tools-parking" hidden><div id="day-tools-content">
+<details id="go-section" class="go-section">
+<summary>سفر فعال</summary>
+<button type="button" id="go-start" class="primary">بزن بریم</button>
+<a id="group-start" href="./group-trip.html" class="road-cta">همسفر شویم</a>
+<div id="go-active" hidden>
+<p id="go-gps" class="hint" role="status"></p><a id="go-local-music" target="_blank" rel="noopener" hidden>یافتن قطعهٔ محلی شهر</a>
+<p id="go-next" role="status"></p><p id="go-status" class="hint" role="status"></p>
+<div class="links"><a id="go-map" target="_blank" rel="noopener">مسیر توقف بعدی</a><a id="go-google-map" target="_blank" rel="noopener">مسیریابی و ترافیک در گوگل</a><button type="button" id="go-advance">رفتن به مرحلهٔ بعد</button><button type="button" id="go-location">فعال‌کردن موقعیت مکانی</button><button type="button" id="go-demo">پیش‌شنیدن معرفی شهر</button><a href="#local-guide">خدمات سفر و راهنمای محلی</a><button type="button" id="go-end">پایان سفر فعال</button></div>
+<form id="go-delay"><label>تأخیر در ادامهٔ سفر<input id="go-delay-text" placeholder="مثلاً یه ساعت دیر می‌رسیم" maxlength="100"></label><button>اعمال تأخیر</button> <button type="button" id="go-voice">با صدا بگو</button></form>
+<details><summary>اقامت و رستوران</summary><p class="hint">ظرفیت، قیمت، پرداخت و شرایط لغو را در سایت تأمین‌کننده بررسی کن. کدی را که از آن‌ها گرفتی می‌توانی اینجا نگه داری.</p>
+<p><a id="go-hotel" target="_blank" rel="noopener">بررسی اقامت</a> · <a id="go-food" target="_blank" rel="noopener">جست‌وجوی رستوران</a></p>
+<form id="go-booking"><label>نام محل و کد پیگیری رزرو<textarea id="go-reference" maxlength="500" rows="2"></textarea></label><button>ذخیره برای این شهر و تاریخ</button></form></details>
+</div>
+<details id="stage-memories"><summary>خاطره‌های سفر</summary>
+<form id="stage-memory-form">
+<label>مرحلهٔ سفر<select id="stage-memory-step"></select></label>
+<label>یادداشت تجربه<textarea id="stage-memory-note" rows="3" maxlength="1200" placeholder="اینجا چه دیدی یا چه چیزی در خاطرت ماند؟"></textarea></label>
+<label>عکس یا فیلم<input id="stage-memory-files" type="file" accept="image/*,video/*" multiple></label>
+<p class="hint">تا ۵ فایل در هر ثبت، حداکثر ۶۰ مگابایت مجموع. خاطره‌ها روی همین دستگاه می‌مانند.</p>
+<button>ثبت خاطره</button>
+</form>
+<p id="stage-memory-status" class="hint" role="status"></p>
+<div id="stage-memory-list"></div>
+</details>
+</details>
+</div></div>
+<div id="tested-route-report" hidden></div><div id="road-stage-details" hidden></div><p id="selected-stops" class="hint" hidden></p>
+<details class="go-section"><summary>بعد از سفر: این مقصد به سلیقه‌ات خورد؟</summary><div class="links"><button id="taste-liked" type="button">دوستش داشتم</button><button id="taste-disliked" type="button">به سلیقه‌ام نخورد</button></div><p id="taste-trip-status" role="status"></p></details></section>
+<section id="companions-section"><p id="companions-empty" class="hint">دعوت همسفرها برای برنامهٔ ذخیره‌شدهٔ خودت آماده می‌شود. در برنامهٔ اشتراکی، اعضا از لینک دعوت مجری وارد می‌شوند.</p><section id="group-preview" class="go-section" hidden aria-labelledby="group-preview-title">
+<h3 id="group-preview-title">همسفر شویم</h3>
+<p>همسفرها با اسکن QR یا باز کردن لینک دعوت، به همین برنامهٔ مشترک می‌پیوندند.</p>
+<p id="group-preview-status" role="status" aria-live="polite"></p>
+<div id="group-preview-ready" hidden>
+<canvas id="group-preview-qr" role="img" aria-label="کد QR پیوستن به این سفر"></canvas>
+<label>لینک دعوت همسفرها<input id="group-preview-link" readonly dir="ltr"></label>
+<div class="links"><button id="group-preview-copy" type="button">کپی لینک دعوت</button><button id="group-preview-share" type="button" hidden>اشتراک‌گذاری دعوت</button><a id="group-preview-open">برنامه و اعضای سفر</a></div>
+<p class="hint">همسفر باید با حساب دارای دسترسی به اپ وارد شود؛ لینک دعوت جایگزین دسترسی ورود نیست.</p>
+</div>
+<button id="group-preview-retry" type="button" hidden>تلاش دوباره برای ساخت دعوت</button>
+</section>
+</section>
+<section id="travel-services" class="go-section"><h3>خدمات سفر <span class="subscriber-badge">ویژهٔ مشترکین</span></h3><div class="subscriber-notice" data-membership-notice><strong>ویژهٔ دارندگان اشتراک پولی فعال</strong><p>خدمات سفر برای همه قابل مشاهده است؛ استفاده از امکانات آن به اشتراک پولی فعال همسفر نیاز دارد.</p><p data-membership-status role="status">در حال بررسی وضعیت اشتراک…</p><div class="links"><a href="./membership.html">وضعیت و فعال‌سازی اشتراک</a><button type="button" data-membership-refresh>بررسی دوبارهٔ اشتراک</button></div></div><div data-paid-content inert><details id="trip-booking" class="go-section">
+<summary>هماهنگی و رزرو خدمات این سفر</summary>
+<form id="trip-booking-form">
+<fieldset class="ready-services"><legend>خدماتی که می‌خواهی هماهنگ شوند</legend>
+<div id="trip-booking-options"></div><a id="booking-credit-link" class="demo-credit-link" href="./travel-credit.html">بررسی کسری بودجه و اقساط سفر · دمو</a>
+</fieldset>
+<p class="hint">این فرم متن درخواست را آماده می‌کند. ظرفیت، مبلغ و رزرو نهایی با تأیید تأمین‌کننده مشخص می‌شود.</p>
+<button type="submit">آماده‌کردن درخواست رزرو</button>
+</form>
+<div id="trip-booking-draft" hidden>
+<label>درخواست قابل ارسال<textarea id="trip-booking-text" readonly rows="6"></textarea></label>
+<div class="links"><button type="button" id="trip-booking-copy">کپی درخواست</button><button type="button" id="trip-booking-share" hidden>اشتراک‌گذاری</button></div>
+</div>
+<p class="hint" id="trip-booking-status" role="status"></p>
+</details>
+<details id="local-guide" class="go-section local-guide">
+<summary>خدمات این سفر و راهنمای محلی</summary>
+<fieldset class="ready-services"><legend>خدمات همراه این سفر</legend>
+<div id="travel-service-options">
+<label><input type="checkbox" value="guide" data-travel-service> راهنمای محلی</label>
+<label><input type="checkbox" value="insurance" data-travel-service> بیمهٔ سفر</label>
+<label><input type="checkbox" value="doctor" data-travel-service> پزشک همراه سفر</label>
+</div>
+<button id="travel-service-request" type="button">آماده‌کردن درخواست خدمات انتخاب‌شده</button>
+<p id="travel-service-status" class="hint" role="status"></p>
+</fieldset>
+<p class="hint">درخواست خدمات برای هماهنگی آماده می‌شود؛ صدور بیمه یا حضور پزشک پس از تأیید تأمین‌کننده انجام می‌شود.</p>
+<h4>راهنمای محلی و مشاوره</h4>
+<label>شهر و روز سفر<select id="guide-day"></select></label>
+<p><a id="guide-search" target="_blank" rel="noopener">جست‌وجوی راهنمای محلی</a></p>
+<details open><summary>درخواست مشاوره</summary>
+<form id="guide-request">
+<div class="fields">
+<label>نوع مشاوره<select id="guide-kind"><option>تلفنی</option><option>ویدئویی</option><option>متنی</option></select></label>
+<label>زمان دلخواه<input id="guide-time" type="time"></label>
+<label>مدت مشاوره<select id="guide-length"><option value="۱۵">۱۵ دقیقه</option><option value="۳۰">۳۰ دقیقه</option><option value="۶۰">۶۰ دقیقه</option></select></label>
+</div>
+<label>از راهنما چه کمکی می‌خواهی؟<textarea id="guide-note" maxlength="300" rows="2" placeholder="مثلاً برای گشت خانوادگی یا انتخاب رستوران"></textarea></label>
+<button>آماده‌کردن متن درخواست</button>
+</form>
+<div id="guide-draft" hidden>
+<label>متن قابل ارسال<textarea id="guide-message" readonly rows="5"></textarea></label>
+<div class="links"><button id="guide-copy" type="button">کپی متن</button><button id="guide-share" type="button" hidden>اشتراک‌گذاری</button></div>
+</div>
+</details>
+<details id="guide-contact"><summary>اطلاعات تماس راهنمای من</summary>
+<form id="guide-contact-form">
+<div class="fields">
+<label>نام راهنما<input id="guide-name" maxlength="80"></label>
+<label>شمارهٔ تلفن<input id="guide-phone" type="tel" maxlength="22" placeholder="مثلاً ۰۹۱۲۱۲۳۴۵۶۷"></label>
+<label>لینک تماس ویدئویی<input id="guide-video" type="url" maxlength="500" placeholder="https://…"></label>
+</div><button>ذخیره روی همین دستگاه</button>
+</form>
+</details>
+<p class="links"><a id="guide-text" hidden>پیامک به راهنما</a><a id="guide-call" hidden>تماس تلفنی</a><a id="guide-join" target="_blank" rel="noopener" hidden>باز کردن تماس ویدئویی</a></p>
+<p id="guide-status" class="hint" role="status"></p>
+</details>
+</div></section>
+<section id="budget-section"><h3>بودجه را چطور تقسیم کنیم؟ <span class="subscriber-badge">ویژهٔ مشترکین</span></h3><div class="subscriber-notice" data-membership-notice><strong>ویژهٔ دارندگان اشتراک پولی فعال</strong><p>بخش بودجه برای همه قابل مشاهده است؛ استفاده از امکانات آن به اشتراک پولی فعال همسفر نیاز دارد.</p><p data-membership-status role="status">در حال بررسی وضعیت اشتراک…</p><div class="links"><a href="./membership.html">وضعیت و فعال‌سازی اشتراک</a><button type="button" data-membership-refresh>بررسی دوبارهٔ اشتراک</button></div></div>
+<p class="hint">سهم پیشنهادی هر بخش از بودجهٔ تو. قیمت و ظرفیت لحظه‌ای نیست.</p>
+<div data-paid-content inert><p id="budget-empty" class="hint">برای محاسبهٔ سهم هزینه‌ها، بودجهٔ کل را در ویرایش برنامه وارد کن.</p><div id="styles" class="style-grid"></div><a id="budget-credit-link" class="demo-credit-link" href="./travel-credit.html">اعتبار سفر و محاسبهٔ اقساط · دمو</a></div></section>
+
+
+
+</section>
+<section id="home-accommodations" class="stay-panel"><div class="stay-header-row"><h2>اقامتگاه‌های همسفر</h2><a href="./accommodations.html">مشاهده همه اقامتگاه‌ها</a><a href="./accommodations.html?map=1">نقشهٔ اقامتگاه‌ها</a></div><p>خانه‌هایی برای ماندن در مسیر سفر؛ با قیمت و تقویم میزبان.</p><div id="home-stay-list" class="stay-grid"></div><p id="home-stay-status" role="status">در حال دریافت اقامتگاه‌ها…</p></section><section id="home-restaurants" class="stay-panel"><div class="stay-header-row"><h2>رستوران‌های همسفر</h2><a href="./restaurants.html">مشاهده همه رستوران‌ها</a></div><p>یک میز در مسیر سفر؛ منو را ببین و میز و غذایت را از قبل انتخاب کن.</p><div id="home-restaurant-list" class="stay-grid"></div><p id="home-restaurant-status" role="status">در حال دریافت رستوران‌ها…</p></section></main>
+<script type="module" src="/assets/js/roadtrip-72GATTK4.js"></script><script type="module" src="/assets/js/travel-comparison-H5UOLZB7.js"></script>
+<script type="module" src="/assets/js/android-links-3WZO7NTP.js"></script><script defer src="./vendor/leaflet/leaflet.js"></script><script type="module" src="/assets/js/workspace-6FRWO5HC.js"></script><script type="module" src="/assets/js/experience-gallery-ED3X6TCX.js"></script><script type="module" src="/assets/js/admin-entry-6BYEYQIJ.js"></script><script type="module" src="/assets/js/accommodations-home-B74UKZHP.js"></script><script type="module" src="/assets/js/restaurants-home-GNLN65LJ.js"></script></body></html>

@@ -1,0 +1,25 @@
+.trip-builder-page #manual-editor-title{margin-bottom:6px}
+.builder-intro{margin:0 0 18px;font-size:16px;line-height:2;color:#52675e}
+.builder-intro p{margin:0 0 8px}.builder-intro a,.builder-stop-tools a,.builder-attachments>a{color:#176b60;text-underline-offset:4px}
+.trip-builder-page .builder-day-settings{margin:14px 0;padding:12px;background:#edf5f0;border-radius:12px}
+.trip-builder-page .builder-day-settings label,.trip-builder-page .builder-details label{font-size:14px}
+.trip-builder-page .builder-day-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.trip-builder-page .builder-day-tools select{flex:1;min-width:140px;width:auto}
+.builder-stop-tools{display:grid;gap:10px;margin-top:12px}.builder-stop-tools .stop-actions{margin-top:0}
+.builder-stop-tools small{font-size:13px;color:#52675e}
+.builder-warning{width:100%;margin:4px 0;padding:10px 12px;border-radius:10px;background:#fff2d6;color:#74500f;font-size:14px}
+.builder-dialog{width:min(720px,calc(100% - 24px));max-height:85dvh;margin:auto;padding:0;border:1px solid #d5e2db;border-radius:18px;background:#f8faf7;color:#233b34;font-family:IRANSans,Tahoma,sans-serif;direction:rtl;box-sizing:border-box;overflow:hidden}
+.builder-dialog::backdrop{background:#173e35a6;backdrop-filter:blur(3px)}
+.builder-dialog>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:16px 18px;border-bottom:1px solid #dce5df;background:#fff}
+.builder-dialog h2{margin:0;font-size:20px;line-height:1.8}.builder-dialog .builder-dialog-close{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;min-height:24px;padding:0;border:0;border-radius:0;background:transparent;color:#52675e;font:22px/1 Arial;cursor:pointer}
+.builder-dialog-body{max-height:calc(85dvh - 130px);overflow:auto;overscroll-behavior:contain;padding:16px 18px;line-height:1.9;font-size:16px;touch-action:pan-y}
+.builder-dialog-body>p{margin-top:0}.builder-dialog-body button{min-height:44px;padding:10px 14px;border:1px solid #b9d1c5;border-radius:10px;background:#176b60;color:#fff;font:inherit;cursor:pointer;margin:8px 0}
+.builder-dialog-body :is(select,input){max-width:100%;min-height:44px;padding:9px 10px;border:1px solid #c9d8d0;border-radius:9px;background:#fff;color:#233b34;font:inherit;box-sizing:border-box}
+.builder-dialog-body select{width:100%}.builder-dialog-body a{color:#176b60}.builder-feedback:not(:empty){margin:0;padding:12px 18px;color:#8a401c;font-size:14px;border-top:1px solid #dce5df}
+.builder-feedback:empty{display:none}.builder-booking-choice{min-width:0;margin:0 0 16px;padding:14px;border:1px solid #d5e2db;border-radius:12px;background:#fff}.builder-booking-choice legend{padding:0 5px;font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.builder-check{display:flex;gap:8px;align-items:center;margin-bottom:12px;font-size:14px}.builder-check input{flex:0 0 20px;width:20px;height:20px;min-height:20px;padding:0;accent-color:#176b60}
+.builder-venue-preview{display:flex;gap:12px;align-items:center;margin-top:12px}.builder-venue-preview img{width:110px;height:85px;object-fit:cover;border-radius:10px}.builder-venue-preview>div{display:grid;gap:8px;min-width:0;font-size:14px}
+.builder-step-suggestions{display:grid;gap:8px}.builder-step-suggestions button{margin:0;text-align:right;background:#e8f3ec;color:#176b60}.builder-attachments p{font-size:14px;line-height:1.9}
+.builder-auxiliary{border:1px solid #d5e2db;border-radius:14px;margin:16px 0;background:#fff}.builder-auxiliary:has(>section[hidden]){display:none}.builder-auxiliary>summary{padding:14px 16px;font-size:15px;font-weight:700;color:#176b60;cursor:pointer}.manual-editor-layout .builder-auxiliary>section{border:0;margin:0;padding-top:0}
+@media(max-width:600px){.trip-builder-page .builder-day-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.trip-builder-page .builder-day-tools select{grid-column:1/-1;width:100%}.builder-dialog-body{padding:12px}.builder-dialog h2{font-size:18px}.builder-venue-preview img{width:84px;height:74px}.builder-venue-preview>div{font-size:13px}.builder-intro{font-size:15px}}
+@media(max-width:600px){.trip-builder-page .map-panel{display:none}.trip-builder-page.workspace-map-open .map-panel{display:flex}.trip-builder-page .editor{grid-row:1}}

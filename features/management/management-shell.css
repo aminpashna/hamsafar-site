@@ -1,0 +1,64 @@
+/* Only the management content adapts to the shared site shell. Header and footer
+   styles stay in the same workspace stylesheets used by the main site. */
+.management-page .secondary-content {
+  min-width: 0;
+  font-size: 1rem;
+}
+.management-page .management-main {
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+}
+.management-page .management-layout {
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 18px;
+}
+.management-page .management-mobile-bar {
+  top: 0;
+}
+.management-page .user-detail {
+  scroll-margin-top: 150px;
+  overflow-wrap: anywhere;
+}
+.management-page .user-detail .access-card {
+  margin-top: 16px;
+}
+.management-page .user-detail input[readonly] {
+  background: #f3f7f6;
+  color: #58716d;
+}
+.management-page .user-role-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.management-page .search-form .field {
+  flex: 1 1 200px;
+}
+@media (min-width: 801px) {
+  .management-main .table-cell-value button {
+    min-width: 76px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 800px) {
+  .management-page .management-main {
+    padding: 20px max(12px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left));
+  }
+  .management-page .management-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .management-page .management-layout #management-sidebar {
+    z-index: 1201;
+  }
+  .management-page .management-menu-backdrop {
+    z-index: 1200;
+  }
+}
+@media (max-width: 359px) {
+  .management-page .management-main {
+    padding-inline: 8px;
+  }
+}

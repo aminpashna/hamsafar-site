@@ -1,0 +1,100 @@
+/* Loaded in the head so unfinished navigation and content cannot flash on screen. */
+html.page-loading {
+  background: #fff;
+}
+html.page-loading body {
+  visibility: hidden !important;
+  overflow: hidden !important;
+}
+#hamsafar-page-loader {
+  display: none;
+}
+html.page-loading #hamsafar-page-loader {
+  visibility: visible !important;
+  display: grid;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  box-sizing: border-box;
+  place-content: center;
+  justify-items: center;
+  gap: 20px;
+  overflow: auto;
+  background: #fff;
+  color: #155e54;
+  text-align: center;
+  direction: rtl;
+  font-family: IRANSans, Tahoma, Arial, sans-serif;
+}
+#hamsafar-page-loader .page-loader-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+#hamsafar-page-loader img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+#hamsafar-page-loader .page-loader-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e3eeea;
+  border-top-color: #ef805b;
+  border-inline-end-color: #176b60;
+  border-radius: 50%;
+  animation: page-loader-spin 0.85s linear infinite;
+}
+#hamsafar-page-loader p {
+  margin: 0;
+  max-width: 24rem;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: #52665f;
+}
+#hamsafar-page-loader #page-loader-recovery:not([hidden]) {
+  display: grid;
+  gap: 12px;
+  max-width: 100%;
+}
+#hamsafar-page-loader button {
+  min-height: 48px;
+  padding: 10px 24px;
+  border: 1px solid #176b60;
+  border-radius: 12px;
+  background: #176b60;
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+#hamsafar-page-loader #page-loader-continue {
+  background: #fff;
+  color: #176b60;
+}
+#hamsafar-page-loader button:focus-visible {
+  outline: 3px solid #ef805b;
+  outline-offset: 3px;
+}
+#hamsafar-page-loader.is-delayed .page-loader-spinner {
+  animation: none;
+}
+@keyframes page-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hamsafar-page-loader .page-loader-spinner {
+    animation: none;
+  }
+}

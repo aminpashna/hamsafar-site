@@ -1,0 +1,18 @@
+.admin-page .owner-console{width:min(100%,1360px);max-width:1360px;margin:0 auto;padding:clamp(12px,2.4vw,30px);box-sizing:border-box}
+.owner-console-hero{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:clamp(17px,3vw,30px);border:1px solid #cfe0d7;border-radius:20px;background:linear-gradient(120deg,#e0f0e7,#fbfdf8);margin-block-end:14px}
+.owner-console-hero h1{margin:.05em 0;line-height:1.55;font-size:clamp(1.42rem,3vw,2.2rem)}
+.owner-console-hero p{margin:0}.owner-console-label{font-size:.77rem;font-weight:700;color:#315b4b}.owner-console-intro{font-size:.9rem;color:#48675c}
+.owner-console-access{background:#236454;color:#fff;padding:.26rem .65rem;border-radius:99px;font-size:.81rem;font-weight:700}
+.owner-console-status:empty{display:none}.owner-console-status:not(:empty){border:1px solid #cfe0d7;background:#fff;padding:.55rem .8rem;border-radius:10px}
+.admin-page #admin-workspace{grid-template-columns:clamp(152px,18%,218px) minmax(0,1fr);gap:14px}
+.owner-console-controls{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.owner-console-quick{display:flex;gap:6px;flex-wrap:wrap}
+.owner-console-quick a,.owner-console-roles{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:.3rem .66rem;border:1px solid #d5e4d8;background:#fff;border-radius:10px;font-size:.86rem}
+.admin-page .owner-console-quick a[aria-current=page]{color:#fff;background:#176b60;border-color:#176b60}
+.admin-page #admin-nav{position:sticky;top:12px;max-height:calc(100dvh - 120px);overflow:auto;padding:8px;scrollbar-width:thin}
+.owner-console-nav-group+.owner-console-nav-group{border-top:1px solid #e6eee8;margin-top:8px;padding-top:7px}
+.owner-console-nav-label{font-size:.78rem;font-weight:700;color:#526b60;padding-inline:8px}
+.admin-page #admin-nav .owner-console-nav-group a{font-size:.85rem;line-height:1.5;min-height:38px;display:flex;align-items:center}
+.admin-page #admin-panel{padding:clamp(10px,2vw,20px);border-color:#dbe8df;border-radius:16px;background:#fff}
+@media(max-width:800px){.admin-page .owner-console #admin-workspace{display:block}.owner-console-controls{margin-block:0 .7rem}.admin-page .owner-console .legacy-admin-mobile-navigation{margin-block:0 .7rem}.owner-console-hero{gap:7px}}
+@media(max-width:600px){.owner-console-quick a{font-size:.81rem;padding-inline:.55rem}}

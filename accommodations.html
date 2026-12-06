@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><script src="/api-origin.js"></script>
+<link rel="stylesheet" href="/styles-8f698aa28a.css">
+<script src="./shared/page-loading.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اقامتگاه‌ها | همسفر</title>
+<meta name="description" content="ثبت و مدیریت اقامتگاه در همسفر؛ موقعیت، امکانات، قیمت و تقویم رزرو.">
+<link rel="preload" href="./fonts/IRANSansWeb.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/IRANSansWeb_Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="./hamsafar-symbol.png">
+<link rel="apple-touch-icon" href="./hamsafar-symbol.png">
+
+
+
+
+
+
+
+<link rel="stylesheet" href="./vendor/leaflet/leaflet.css"><link rel="stylesheet" href="/styles-40f1fa5634.css">
+
+</head>
+<body class="accommodation-page stay-directory-page">
+<div id="hamsafar-page-loader" aria-label="بارگذاری همسفر">
+  <div class="page-loader-brand"><img loading="lazy" decoding="async" src="./hamsafar-symbol.png" alt="" width="56" height="56"><span>همسفر</span></div>
+  <span class="page-loader-spinner" aria-hidden="true"></span>
+  <p id="page-loader-message" role="status" aria-live="polite">در حال آماده‌سازی همسفر…</p>
+  <div id="page-loader-recovery" hidden>
+    <button id="page-loader-retry" type="button">تلاش دوباره</button>
+    <button id="page-loader-continue" type="button">نمایش صفحهٔ فعلی</button>
+  </div>
+</div>
+<header><nav class="wrap"><a href="./">همسفر</a><a href="./accommodations.html">اقامتگاه‌ها</a></nav></header><main class="wrap"><h1>اقامتگاه‌ها</h1><p class="stay-intro">اقامتگاه‌های معرفی‌شده و گزینه‌های قابل رزرو همسفر را در یک فهرست ببین.</p>
+<section class="stay-panel stay-find" aria-label="جست‌وجو و فیلتر اقامتگاه">
+ <div class="stay-surface-heading"><div><span class="stay-kicker">پیدا کردن اقامتگاه</span><h2>کجا می‌خوای بمونی؟</h2></div><a class="stay-subtle-link" href="./register-accommodation.html">ثبت اقامتگاه توسط میزبان</a></div>
+ <form id="stay-search" class="stay-search">
+  <div class="stay-search-primary">
+   <label>مقصد یا نام اقامتگاه<input name="q" type="search" placeholder="مثلاً یزد یا هتل داد" maxlength="100" enterkeyhint="search"></label>
+   <label>نوع اقامتگاه<select name="type"><option value="">همه انواع</option></select></label>
+   <label>تعداد مهمان<input name="guests" type="number" min="1" max="100" value="2" inputmode="numeric"></label>
+  </div>
+  <div class="stay-search-actions"><button class="primary" type="submit">جست‌وجو</button><button type="reset" class="light">پاک‌کردن فیلترها</button><label class="stay-check"><input type="checkbox" name="bookable" value="1">فقط قابل رزرو در همسفر</label></div>
+  <details id="stay-advanced" class="stay-advanced">
+   <summary>تاریخ، قیمت و امکانات<span id="stay-filter-count" hidden></span></summary>
+   <div class="stay-search-advanced">
+    <label>تاریخ ورود<input name="arrival" type="date"></label><label>تاریخ خروج<input name="departure" type="date"></label>
+    <label>حداکثر نرخ هر شب (تومان)<input name="maxPrice" type="number" min="0" step="1000" inputmode="numeric"></label>
+    <label>امکان مورد نظر<select name="amenity"><option value="">همه امکانات</option></select></label>
+   </div>
+  </details>
+  <p id="stay-search-dates" class="stay-help"></p>
+ </form>
+</section>
+<section class="stay-result-shell" aria-label="نتایج اقامتگاه">
+ <div class="stay-results-bar"><div><span class="stay-kicker">نتایج جست‌وجو</span><p id="stay-directory-status" role="status">در حال دریافت اقامتگاه‌ها…</p></div><div class="stay-view-switch" role="group" aria-label="شیوهٔ نمایش"><button id="stay-directory-list-toggle" type="button" class="light" aria-pressed="true" aria-controls="stay-directory-results">فهرست</button><button id="stay-directory-map-toggle" type="button" class="light" aria-pressed="false" aria-controls="stay-directory-map-shell">نقشه</button></div></div>
+ <div id="stay-directory-error" class="stay-error" role="alert"></div>
+ <section id="stay-directory-map-shell" class="stay-panel stay-map-shell" hidden aria-label="نقشهٔ اقامتگاه‌ها">
+  <div class="stay-map-top"><div><h2>اقامتگاه‌ها روی نقشه</h2><p id="stay-map-status-line" role="status"></p></div><button id="stay-map-close" class="light" type="button">بستن نقشه</button></div>
+  <div id="stay-directory-map" class="stay-map" aria-label="موقعیت اقامتگاه‌های دارای پین"></div>
+  <p class="stay-map-legend"><span>موقعیت ثبت‌شده</span><span>موقعیت تقریبی</span></p>
+ </section>
+ <div id="stay-directory-results"><div id="stay-directory" class="stay-grid" aria-busy="true"></div><button id="stay-load-more" type="button" class="light" hidden>نمایش بیشتر</button></div>
+</section><section class="stay-panel" id="stay-my-bookings"><h2>رزروهای اقامت من</h2><p>ثبت درخواست رزرو در حساب شما نگهداری می‌شود. مبلغی در این بخش آنلاین دریافت نمی‌شود.</p><button id="stay-refresh-bookings" type="button">تازه‌سازی رزروها</button><div id="stay-my-bookings-list"></div></section></main><script defer src="./vendor/leaflet/leaflet.js"></script><script type="module" src="/assets/js/workspace-6FRWO5HC.js"></script><script type="module" src="/assets/js/accommodations-57WJ5IRK.js"></script></body></html>

@@ -1,0 +1,52 @@
+.travel-partners main{display:grid;gap:22px}
+.partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.partner-grid article,.partner-panel{border:1px solid #dce7dd;border-radius:16px;background:#fff}
+.partner-grid article{display:flex;flex-direction:column;overflow:hidden}
+.partner-grid img{display:block;width:100%;height:150px;object-fit:cover}
+.partner-grid article>div{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:16px}
+.partner-grid h3,.partner-panel h2{margin:0}
+.partner-grid .road-cta{margin-top:auto}
+.partner-panel{padding:clamp(14px,3vw,24px)}
+.partner-panel ol{padding-inline-start:1.7rem}
+.partner-panel li{margin:.5rem 0}
+.partner-panel .links{align-items:center}
+
+.partner-trips .workspace-section-cover{display:none}
+#partner-trips-status:empty{display:none}
+#partner-trips-grid h2{margin:.45rem 0 0}
+#partner-trips-grid details{width:100%}
+#partner-trips-grid summary{cursor:pointer;font-weight:bold;color:#24583e}
+#partner-trips-grid details p{white-space:pre-wrap;overflow-wrap:anywhere}
+.partner-trip-badge{border-radius:999px;background:#f8ead5;color:#694412;padding:.15rem .65rem;font-weight:bold}
+.partner-trip-badge.is-experienced{background:#dcefe1;color:#22543a}
+
+.designer-fields,.designer-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.designer-fields label,.designer-stop label{display:block}
+.designer-stop [hidden]{display:none}
+.designer-stop{margin:1rem 0;padding:1rem;border:1px solid var(--line,#dce7de);border-radius:14px;min-width:0}
+.designer-map{height:340px;border-radius:12px;background:#e8f0e9;z-index:0}
+.designer-preview,.travel-partners #partner-review details{white-space:pre-line;overflow-wrap:anywhere}
+#partner-designer button,#partner-review button{margin:.4rem .25rem;padding:.5rem .8rem;border-radius:10px;cursor:pointer}
+#partner-designer,#partner-review{scroll-margin-top:6rem}
+@media(max-width:700px){.designer-fields,.designer-layout{grid-template-columns:1fr}.designer-map{height:260px}}
+
+/* Partner-only additions surround the common manual editor. */
+#partner-designer{padding:18px}
+#partner-designer>h2{margin-bottom:18px}
+#partner-designer .manual-editor-layout button{margin:0}
+.partner-kind-panel{padding:14px;margin-bottom:16px;background:var(--brand-soft);border:1px solid var(--brand-line);border-radius:13px}
+.partner-kind-panel>label:first-child{max-width:380px}
+.partner-package-toggle{display:flex!important;align-items:center;gap:9px!important;margin-top:12px!important}
+.partner-package-toggle input{width:20px!important;height:20px;min-height:20px!important;flex:none}
+.partner-kind-panel .hint{font-size:12px}
+.partner-offer-settings{border:1px solid var(--brand-line);background:#fff;border-radius:14px;padding:14px;margin-top:20px}
+.partner-offer-settings>summary{cursor:pointer;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center;color:var(--brand-primary)}
+.partner-offer-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:15px 0}
+#partner-designer .partner-offer-settings form{padding:0;border:0;margin:10px 0 0;background:none;box-shadow:none}
+.partner-package-fields{min-width:0;border:1px solid var(--brand-line);border-radius:12px;background:var(--brand-soft);padding:12px}
+.partner-package-fields legend{font-size:14px;font-weight:700}
+.partner-publish-actions{display:flex;gap:10px;flex-wrap:wrap}
+.partner-day-settings{padding:12px;border-radius:12px;background:var(--brand-soft)}
+.partner-stop-extras{margin-top:12px}
+#partner-designer [role=status]{font-size:13px;line-height:1.9;overflow-wrap:anywhere}
+@media(max-width:600px){#partner-designer{padding:12px}.partner-offer-fields{grid-template-columns:minmax(0,1fr)}.partner-publish-actions>*{flex:1 1 150px}.partner-day-settings{grid-template-columns:minmax(0,1fr)!important}}

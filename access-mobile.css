@@ -1,0 +1,533 @@
+/* Mobile layout for the account and management modules; desktop stays in access.css. */
+.management-layout > *,
+.management-layout nav,
+.access-root,
+.access-root > *,
+.access-panel,
+.access-panel > *,
+.table-cell-value,
+.metric-card,
+.portal-card,
+.form-fields > * {
+  min-width: 0;
+}
+.management-mobile-bar,
+.management-drawer-heading,
+.account-mobile-navigation,
+.legacy-admin-mobile-navigation {
+  display: none;
+}
+.management-page p,
+.management-page h1,
+.management-page h2,
+.management-page h3,
+.access-root p,
+.access-root h2,
+.access-root h3,
+.table-cell-value {
+  overflow-wrap: anywhere;
+}
+.table-cell-value > * {
+  max-width: 100%;
+}
+
+@media (max-width: 800px) {
+  .management-page {
+    min-width: 0;
+  }
+  .management-page.management-menu-open {
+    overflow: hidden;
+  }
+  .management-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    min-height: 64px;
+    padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+    gap: 12px;
+  }
+  .management-brand {
+    font-size: 1.25rem;
+    gap: 6px;
+  }
+  .management-brand img {
+    width: 32px;
+    height: 32px;
+  }
+  .management-header > a:last-child {
+    padding: 8px 10px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .management-main {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px max(12px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left));
+  }
+  .management-heading {
+    margin: 0 4px 20px;
+  }
+  .management-heading h1 {
+    font-size: 1.45rem;
+    line-height: 1.65;
+  }
+  .management-heading p {
+    font-size: 0.95rem;
+  }
+  .management-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .management-mobile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    background: white;
+    border: 1px solid var(--access-line);
+    border-radius: 14px;
+    position: sticky;
+    top: calc(64px + env(safe-area-inset-top));
+    z-index: 30;
+    box-shadow: 0 4px 18px #123e3908;
+  }
+  .management-mobile-bar strong {
+    font-size: 0.95rem;
+    min-width: 0;
+  }
+  #management-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .management-layout #management-sidebar {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: min(340px, calc(100vw - 32px));
+    max-width: 100%;
+    max-height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 101;
+    padding: calc(16px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));
+    border-radius: 0;
+    border: 0;
+    box-shadow: -12px 0 36px #123e3926;
+  }
+  .management-drawer-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 0 4px 16px;
+    border-bottom: 1px solid var(--access-line);
+    margin-bottom: 12px;
+  }
+  .management-drawer-heading strong {
+    font-size: 1rem;
+  }
+  .management-drawer-heading button {
+    padding: 8px 10px;
+    font-size: 0.875rem;
+  }
+  .management-layout #management-navigation {
+    display: grid;
+    gap: 6px;
+    overflow: visible;
+  }
+  .management-layout #management-navigation a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 12px 14px;
+    white-space: normal;
+    font-size: 1rem;
+  }
+  .management-page .management-menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    background: #102f2ab3;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  #management-panel {
+    width: 100%;
+    max-width: 100%;
+    min-height: 320px;
+    padding: 18px 14px;
+    border-radius: 16px;
+  }
+  #management-panel h2 {
+    font-size: 1.2rem;
+    line-height: 1.75;
+    margin-block: 0 12px;
+  }
+  #management-panel h3 {
+    font-size: 1rem;
+  }
+  .management-page .access-card {
+    padding: 16px 12px;
+  }
+  .management-page .list-card {
+    padding: 16px 12px;
+  }
+  .management-page .metric-grid,
+  .access-root .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .management-page .metric-card,
+  .access-root .metric-card {
+    padding: 14px 12px;
+    gap: 6px;
+  }
+  .metric-card strong {
+    font-size: 1.6rem;
+    line-height: 1.5;
+  }
+  .metric-card span {
+    font-size: 0.875rem;
+    line-height: 1.8;
+  }
+  .management-page .permission-options,
+  .access-root .permission-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .management-page .permission-options label {
+    align-items: flex-start;
+    font-size: 0.95rem;
+  }
+  .management-page .permission-options input {
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+  .management-page .search-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    margin-block: 16px;
+  }
+  .management-page .search-form .field {
+    min-width: 0;
+  }
+  .management-page .search-form button,
+  .management-page .access-form > button,
+  .access-root .access-form > button {
+    width: 100%;
+    justify-content: center;
+    min-height: 48px;
+  }
+  .management-page .field input,
+  .management-page .field select,
+  .management-page .field textarea,
+  .account-page .secondary-content input,
+  .account-page .secondary-content select,
+  .account-page .secondary-content textarea,
+  .access-root .field input,
+  .access-root .field select,
+  .access-root .field textarea {
+    font-size: 1rem !important;
+    min-height: 48px;
+    max-width: 100%;
+  }
+  .management-page .field input[type='file'],
+  .access-root .field input[type='file'] {
+    overflow: hidden;
+    padding: 10px 8px;
+  }
+  .management-main button,
+  .access-root button {
+    min-height: 46px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  .actions {
+    width: 100%;
+    align-items: stretch;
+  }
+  .actions > button {
+    flex: 1 1 120px;
+  }
+
+  /* Keep a real table on desktop, with self-labelled records on phones. */
+  .management-page .table-scroll,
+  .access-root .table-scroll {
+    overflow: visible;
+    max-width: 100%;
+  }
+  .management-page table.responsive-data-table,
+  .access-root table.responsive-data-table {
+    display: block;
+    width: 100%;
+    border: 0;
+    font-size: 0.95rem;
+  }
+  .responsive-data-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .responsive-data-table tbody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    width: 100%;
+  }
+  .responsive-data-table tr {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--access-line);
+    border-radius: 14px;
+    padding: 6px 12px;
+    background: white;
+  }
+  .management-page .responsive-data-table td,
+  .access-root .responsive-data-table td {
+    display: grid;
+    grid-template-columns: minmax(66px, 28%) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 0;
+    border: 0;
+    border-bottom: 1px solid #eef2f0;
+    text-align: start;
+  }
+  .management-page .responsive-data-table td:last-child,
+  .access-root .responsive-data-table td:last-child {
+    border-bottom: 0;
+  }
+  .responsive-data-table td::before {
+    content: attr(data-label);
+    font-size: 0.875rem;
+    color: var(--access-muted);
+    line-height: 1.8;
+  }
+  .responsive-data-table td:first-child .table-cell-value {
+    font-weight: bold;
+    color: var(--access-dark);
+  }
+  .table-cell-value {
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .table-cell-value button {
+    width: 100%;
+  }
+  .table-cell-value .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .responsive-data-table .badge {
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .account-page .secondary-content > main.wrap {
+    min-width: 0;
+    width: 100%;
+    padding: 20px 14px calc(32px + env(safe-area-inset-bottom));
+  }
+  .account-page .secondary-content {
+    font-size: 1rem;
+  }
+  .account-page .account-card {
+    padding: 18px 14px;
+    max-width: 100%;
+  }
+  .account-page #account-member,
+  .account-page .access-root {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .account-page .access-root .access-card {
+    padding: 16px 12px;
+  }
+  .account-page .access-root .list-card {
+    padding: 16px 12px;
+  }
+  .account-page .secondary-content .access-form {
+    padding: 14px 12px;
+    margin-block: 14px;
+  }
+  .account-page .account-welcome h2 {
+    margin-block: 0 8px;
+    font-size: 1.3rem;
+  }
+  .account-page .account-welcome p {
+    margin-block: 0 16px;
+  }
+  .account-page .account-section-tabs {
+    display: none;
+  }
+  .account-page .account-mobile-navigation {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    margin-block: 4px 18px;
+    font-size: 0.875rem;
+    color: var(--access-muted);
+  }
+  .account-page .account-mobile-navigation select {
+    min-height: 50px;
+    border-color: #b6d2c8;
+    background-color: #fff;
+    font-weight: bold;
+    color: var(--access-green);
+  }
+  .access-root .portal-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .portal-card {
+    padding: 18px 16px;
+  }
+  .portal-card strong {
+    font-size: 1rem;
+  }
+  .account-page .account-heading {
+    gap: 10px;
+  }
+  .account-page .account-heading > div {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .account-page #account-email {
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  .account-page .profile-avatar-control {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .account-page .profile-avatar-control > button {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 46px;
+  }
+  .account-page .profile-avatar-control label {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .account-page .profile-avatar-control input {
+    width: 100%;
+    min-width: 0;
+  }
+  .account-page .access-root input[type='checkbox'] {
+    min-height: 20px;
+    flex-shrink: 0;
+  }
+  .access-root .review-photos {
+    max-width: 100%;
+  }
+  .access-root .quick-link {
+    padding-block: 14px;
+  }
+}
+
+@media (max-width: 359px) {
+  .management-main {
+    padding-inline: 8px;
+  }
+  #management-panel {
+    padding-inline: 12px;
+  }
+  .management-page .access-card {
+    padding-inline: 10px;
+  }
+  .management-page .metric-card,
+  .access-root .metric-card {
+    padding-inline: 10px;
+  }
+  .management-page .metric-card span,
+  .access-root .metric-card span {
+    font-size: 0.875rem;
+  }
+  .responsive-data-table tr {
+    padding-inline: 10px;
+  }
+  .management-page .responsive-data-table td,
+  .access-root .responsive-data-table td {
+    column-gap: 8px;
+    grid-template-columns: 66px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .admin-page #admin-workspace {
+    display: block;
+    min-width: 0;
+  }
+  .admin-page #admin-nav {
+    display: none;
+  }
+  .admin-page .legacy-admin-mobile-navigation {
+    display: grid;
+    margin-block: 0 16px;
+  }
+  .admin-page #admin-panel {
+    min-width: 0;
+    padding: 18px 12px;
+  }
+  .admin-page main {
+    min-width: 0;
+    width: 100%;
+    padding-inline: 12px;
+  }
+  .admin-page #admin-panel form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .admin-page #admin-panel form label {
+    min-width: 0;
+  }
+  .admin-page #admin-panel form button {
+    width: 100%;
+  }
+  .admin-page input,
+  .admin-page textarea,
+  .admin-page select {
+    max-width: 100%;
+    width: 100%;
+    font-size: 1rem;
+    min-height: 48px;
+  }
+  .admin-page input[type='checkbox'] {
+    width: 20px;
+    min-height: 20px;
+  }
+  .admin-page .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .admin-page td button {
+    white-space: normal;
+  }
+  .admin-page .paging {
+    flex-wrap: wrap;
+  }
+}

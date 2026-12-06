@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head><script src="/api-origin.js"></script>
+    <link rel="stylesheet" href="/styles-76b6e225e2.css">
+    <script src="./shared/page-loading.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>پنل مدیریت همسفر</title>
+    <link rel="preload" href="./fonts/IRANSansWeb.woff2" as="font" type="font/woff2" crossorigin />
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <link rel="icon" href="./hamsafar-symbol.png" />
+    <script type="module" src="/assets/js/features/management/management-CLUHWWR5.js"></script>
+    <script type="module" src="/assets/js/workspace-6FRWO5HC.js"></script>
+  
+</head>
+  <body class="management-page">
+    <div id="hamsafar-page-loader" aria-label="بارگذاری همسفر">
+      <div class="page-loader-brand">
+        <img loading="lazy" decoding="async" src="./hamsafar-symbol.png" alt="" width="56" height="56" /><span>همسفر</span>
+      </div>
+      <span class="page-loader-spinner" aria-hidden="true"></span>
+      <p id="page-loader-message" role="status" aria-live="polite">در حال آماده‌سازی همسفر…</p>
+      <div id="page-loader-recovery" hidden>
+        <button id="page-loader-retry" type="button">تلاش دوباره</button>
+        <button id="page-loader-continue" type="button">نمایش صفحهٔ فعلی</button>
+      </div>
+    </div>
+
+    <header>
+      <nav aria-label="ناوبری همسفر">
+        <a href="./">همسفر</a><a href="./account.html">حساب من</a>
+      </nav>
+    </header>
+    <main class="management-main">
+      <div class="management-heading">
+        <div>
+          <p class="eyebrow">مدیریت یکپارچه همسفر</p>
+          <h1>آدم‌ها، مسئولیت‌ها و دسترسی‌ها</h1>
+          <p>هر فرد، در جای درست و با اختیار مشخص.</p>
+        </div>
+        <a class="secondary-link" href="./">مشاهده سایت</a>
+      </div>
+      <div id="management-status" role="status">در حال بررسی دسترسی…</div>
+      <div id="management-content" class="management-layout" hidden>
+        <div class="management-mobile-bar">
+          <strong id="management-current-section">نمای کلی</strong>
+          <button
+            id="management-menu-toggle"
+            type="button"
+            aria-controls="management-sidebar"
+            aria-expanded="false"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            بخش‌ها
+          </button>
+        </div>
+        <aside id="management-sidebar">
+          <div class="management-drawer-heading">
+            <strong>بخش‌های مدیریت</strong
+            ><button id="management-menu-close" type="button">بستن منو</button>
+          </div>
+          <nav id="management-navigation" aria-label="بخش‌های پنل مدیریت"></nav>
+          <p class="sidebar-note">
+            تمام تأییدها و واگذاری دسترسی کارکنان مجموعه‌ها توسط تیم همسفر انجام می‌شود.
+          </p>
+        </aside>
+        <section id="management-panel" aria-live="polite"></section>
+      </div>
+    </main>
+    <button
+      id="management-menu-backdrop"
+      class="management-menu-backdrop"
+      type="button"
+      aria-label="بستن منوی مدیریت"
+      tabindex="-1"
+      hidden
+    ></button>
+  </body>
+</html>

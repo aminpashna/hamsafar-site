@@ -1,0 +1,166 @@
+.google-map-canvas{position:absolute;inset:0;z-index:2;direction:ltr;background:#e8f2ed}
+.map-provider-state{display:block;font:10px/1.7 IRANSans,Tahoma,sans-serif;color:#176b60;white-space:normal}.workspace-map[data-map-provider=fallback] .map-provider-state{color:#955122}
+.google-navigation-eta{position:absolute;z-index:510;bottom:94px;inset-inline:18px;margin-inline:auto;max-width:440px;display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;background:#fff;color:#176b60;border:1px solid #cfdfd8;border-radius:14px;padding:12px 16px;box-shadow:0 4px 20px #153b3020;font:13px/1.8 IRANSans,Tahoma,sans-serif;pointer-events:none}.google-navigation-eta small{width:100%;font-size:10px;color:#526a61}.google-navigation-recenter{position:absolute;z-index:510;bottom:220px;inset-inline-end:18px;min-height:44px;background:#fff;color:#176b60;border:1px solid #cfdfd8;border-radius:24px;padding:8px 14px;font:12px IRANSans,Tahoma,sans-serif;box-shadow:0 3px 16px #153b3020}
+.google-navigation-eta[hidden],.google-navigation-recenter[hidden]{display:none!important}
+@media(max-height:550px) and (min-width:601px){
+ .workspace-map .map-toolbar{top:8px;inset-inline:12px}.workspace-map .map-heading{padding:6px 10px;max-width:55%}.workspace-map .map-heading strong{font-size:11px}
+ .google-turn-banner{top:80px;inset-inline-start:12px;inset-inline-end:auto;width:calc(50% - 24px);box-sizing:border-box;padding:7px 10px;font-size:12px}
+ .google-navigation-eta{bottom:14px;inset-inline-start:12px;inset-inline-end:auto;width:calc(50% - 24px);box-sizing:border-box;font-size:11px;padding:8px 10px}
+ .google-navigation-recenter{bottom:105px;inset-inline-end:12px;font-size:11px;padding:7px 10px}
+ .google-route-options{display:none}.workspace-map[data-live-route-state] .map-status{display:none}
+ body[data-map-workspace] .workspace-map[data-live-route-state] .map-live-step{inset-inline-start:12px;inset-inline-end:auto;width:calc(50% - 24px);min-width:0;max-width:calc(50% - 24px);bottom:100px;box-sizing:border-box;padding:8px;font-size:11px;gap:7px}
+ .workspace-map[data-live-route-state] .map-live-step strong{font-size:11px}.workspace-map[data-live-route-state] .map-live-step button{padding:7px;font-size:10px}
+}
+@media(max-width:600px){.google-navigation-eta{inset-inline:12px;bottom:150px;max-width:none;font-size:12px;padding:9px 12px}.google-navigation-recenter{bottom:270px;inset-inline-end:12px}.workspace-map:has(.google-navigation-eta:not([hidden])) .google-route-options{bottom:320px}}
+.google-places-dialog{width:min(720px,calc(100% - 24px));max-height:calc(100dvh - 32px);box-sizing:border-box;overflow:auto;padding:20px;border:1px solid #cddcd5;border-radius:20px;background:#f7f8f4;color:#233b34;direction:rtl;font:14px/1.9 IRANSans,Tahoma,sans-serif;z-index:10000}
+.google-places-dialog::backdrop{background:#142f2acc;backdrop-filter:blur(4px)}
+.google-places-dialog>header{display:flex;align-items:center;justify-content:space-between;gap:12px;background:transparent;position:sticky;top:-20px;background:#f7f8f4;z-index:2;padding:12px 0}
+.google-places-dialog h2{font-size:19px;margin:0}.google-places-dialog h3{font-size:16px;margin:0}
+.google-places-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.google-places-form>[name=query]{grid-column:1/-1}
+.google-places-dialog :is(button,input,select){box-sizing:border-box;font:inherit;font-size:13px;min-height:44px;max-width:100%;border:1px solid #cddcd5;border-radius:10px;padding:8px 12px;background:#fff;color:#176b60}
+.google-places-dialog :is(input,select){min-width:0;width:100%}.google-places-form input[type=checkbox]{width:20px;min-height:20px;accent-color:#176b60}.google-places-form label{display:flex;align-items:center;gap:8px}
+.google-places-dialog [type=submit]{background:#176b60;color:#fff;font-weight:700}.google-places-dialog button:disabled{opacity:.55;cursor:wait}
+.google-place-card{background:#fff;padding:18px;border:1px solid #cddcd5;border-radius:14px;margin:14px 0;min-width:0;overflow-wrap:anywhere}
+.google-place-card p{margin:8px 0}.google-place-meta{color:#526a61;font-size:12px}.google-place-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.google-place-actions a{color:#176b60}
+.google-places-dialog a{color:#176b60;text-underline-offset:4px}.google-attribution{display:block;direction:ltr;text-align:right;font-family:Arial,sans-serif;color:#526a61;margin-top:12px}
+.google-place-details{border-top:1px solid #cddcd5;padding-top:12px;margin-top:14px}.google-place-details>a{display:inline-block;margin:4px 0 4px 14px}
+.google-place-details figure{margin:14px 0}.google-place-details img{display:block;width:100%;max-height:320px;object-fit:cover;border-radius:12px}.google-place-details figcaption{font-size:11px;display:flex;gap:10px;flex-wrap:wrap}
+.google-place-details blockquote{margin:12px 0;padding:12px;border-right:3px solid #176b60;background:#f7f8f4;font-size:12px}.google-place-details blockquote a{margin-left:12px}
+.google-place-choice{display:grid;gap:10px;border-top:1px solid #cddcd5;margin-top:14px;padding-top:14px}.google-place-choice label{font-size:12px}
+.google-places-dialog footer{font-size:11px;color:#526a61;padding-top:16px;border-top:1px solid #cddcd5;background:transparent}
+.google-turn-banner{position:absolute;top:154px;right:18px;left:18px;z-index:505;max-width:460px;background:#176b60;color:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 5px 20px #142f2a22;font:14px/1.8 IRANSans,sans-serif;pointer-events:none}
+.google-turn-banner strong{color:#fff}.google-turn-banner small{display:block;font-size:11px;opacity:.9}
+.google-route-options{position:absolute;z-index:505;bottom:170px;left:18px;right:18px;display:flex;gap:6px;overflow-x:auto;pointer-events:auto}
+.google-route-options button{white-space:nowrap;flex:none;min-height:44px;font-size:11px;background:#fff;border:1px solid #cddcd5;color:#176b60;padding:8px 12px;border-radius:10px}.google-route-options button[aria-pressed=true]{background:#176b60;color:#fff}
+.map-google-places{min-height:44px}.map-display-options select{max-width:100%}
+body .workspace-map:has(.google-map-canvas:not([hidden])) .map-canvas{visibility:hidden}
+body .workspace-map:has(.google-map-canvas:not([hidden])) .map-legend{display:none}
+@media(max-width:600px){.google-places-dialog{padding:14px;width:calc(100% - 16px);max-height:calc(100dvh - 16px)}.google-places-dialog>header{top:-14px}.google-places-form{gap:8px}.google-turn-banner{top:158px;left:12px;right:12px;padding:9px 12px;font-size:12px}.google-route-options{bottom:190px;left:12px;right:12px}.google-place-card{padding:14px}.google-places-dialog h2{font-size:17px}}
+
+/* Display settings sit above the current-stage card (560) and map controls. */
+.workspace-map .map-options-backdrop{position:absolute;inset:0;z-index:570;width:100%;height:100%;padding:0;margin:0;border:0;border-radius:0;background:#102e2940;backdrop-filter:blur(2px);cursor:default}
+.workspace-map .map-display-options{z-index:580;width:320px;max-width:calc(100% - 36px);box-sizing:border-box;overflow:hidden}
+.workspace-map .map-display-options[open]{padding:0}
+.workspace-map .map-display-options:not([open]){width:auto}
+.workspace-map .map-display-options>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;font-weight:700}
+.workspace-map .map-display-options>summary::-webkit-details-marker{display:none}
+.workspace-map .map-display-options>summary::after{content:'⌄';font:20px/1 Arial,sans-serif;color:#526a61}
+.workspace-map .map-display-options[open]>summary{display:none}
+.workspace-map .map-options-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #e2eae5;background:#fff}
+.workspace-map .map-options-header strong{font-size:15px;color:#233b34}
+.workspace-map .map-display-options .map-options-close{display:grid;place-items:center;flex:none;width:44px;height:44px;min-height:44px;margin:0;padding:0;border:1px solid #d7e4dd;border-radius:50%;font:26px/1 Arial,sans-serif;background:#f3f7f4;color:#176b60}
+.workspace-map .map-options-scroll{max-height:min(480px,calc(100dvh - 260px));overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 16px 16px;scrollbar-width:thin}
+.workspace-map .map-options-section{padding:14px 0;border-bottom:1px solid #e5ece7;margin:0;background:transparent;box-shadow:none}
+.workspace-map .map-options-section h3{font-size:12px;color:#526a61;margin:0 0 10px;font-weight:500}
+.workspace-map .map-options-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.workspace-map .map-display-options .map-option-field{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0;min-width:0;font-size:12px;font-weight:500}
+.workspace-map .map-display-options .map-option-field select{width:100%;min-width:0;min-height:46px;box-sizing:border-box;font-size:13px;margin:0;padding:8px 10px;background:#f7f8f4}
+.workspace-map .map-options-grid>button,.workspace-map .map-options-grid>a{display:flex;align-items:center;justify-content:center;min-height:46px;width:100%;margin:0;padding:10px;border-radius:11px;line-height:1.8;white-space:normal;font-size:12px}
+.workspace-map .map-options-grid>button:last-child:nth-child(odd){grid-column:1/-1}
+.workspace-map .map-options-services .map-options-grid{grid-template-columns:1fr}
+.workspace-map .map-options-scroll>p{padding:12px 0 0;margin:0;font-size:11px;line-height:1.9}
+@media(max-width:600px){
+ body[data-map-workspace] .workspace-map .map-display-options[open]{top:auto;bottom:12px;left:12px;right:12px;width:auto;max-width:none;max-height:calc(100% - 24px);border-radius:22px;overflow:hidden;box-shadow:0 12px 48px #102e2940}
+ body[data-map-workspace] .workspace-map .map-options-scroll{max-height:min(58dvh,calc(100dvh - 240px));padding:0 16px 18px}
+ body[data-map-workspace] .workspace-map .map-option-field select{font-size:16px}
+ body[data-map-workspace] .workspace-map .map-options-grid>button,body[data-map-workspace] .workspace-map .map-options-grid>a{font-size:13px;min-height:48px}
+}
+
+/* Place discovery: a focused mobile sheet with clear filters and readable cards. */
+.google-places-dialog.places-discovery{width:min(760px,calc(100% - 32px));padding:0;border-radius:24px;background:#f7f8f4;scroll-padding-top:100px}
+.places-discovery>header{top:0;padding:18px 22px;border-bottom:1px solid #e0e9e3;background:#f7f8f4f5;backdrop-filter:blur(12px);margin:0}
+.google-places-heading{display:grid;gap:3px}.google-places-heading small{font-size:11px;color:#6c8075}.google-places-heading h2{font-size:20px;line-height:1.7}
+.google-places-dialog.places-discovery .google-places-close{display:grid;place-items:center;flex:none;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:#fff;font:27px/1 Arial,sans-serif;border-color:#d7e4dd}
+.google-places-dialog.places-discovery .google-places-form{display:flex;flex-direction:column;gap:18px;padding:20px 22px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;position:static}
+.places-discovery fieldset{min-width:0;border:0;padding:0;margin:0}.places-discovery legend{font-size:12px;font-weight:500;padding:0;margin-bottom:10px;color:#526a61}
+.google-places-dialog.places-discovery .google-place-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 6px;scrollbar-width:thin;overscroll-behavior-inline:contain}
+.google-places-dialog.places-discovery :is(.google-place-chip,.google-place-scope){position:relative;display:block;cursor:pointer;margin:0;font-weight:500}
+.google-places-dialog.places-discovery :is(.google-place-chip,.google-place-scope)>input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;margin:0;pointer-events:none}
+.google-place-chip{flex:none}.google-place-chip>span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 15px;border:1px solid #d7e4dd;border-radius:999px;background:#fff;color:#526a61;font-size:13px;white-space:nowrap;box-sizing:border-box}
+.google-place-chip:has(input:checked)>span{background:#176b60;border-color:#176b60;color:#fff}.google-place-chip:has(input:focus-visible)>span,.google-place-scope:has(input:focus-visible)>span{outline:3px solid #f07855;outline-offset:2px}
+.google-place-scope-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;background:#e8f0ea;border-radius:14px}
+.google-place-scope>span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:7px 4px;box-sizing:border-box;border-radius:10px;font-size:12px;line-height:1.5;color:#526a61;text-align:center}
+.google-place-scope:has(input:checked)>span{background:#fff;box-shadow:0 2px 8px #153b3012;color:#176b60;font-weight:700}
+.google-places-dialog.places-discovery .google-places-search{display:grid;gap:7px;font-size:12px;color:#526a61;font-weight:500;align-items:stretch}
+.google-places-dialog.places-discovery .google-places-search input{display:block;min-height:48px;background:#fff;border-radius:12px;font-size:14px;padding:11px 13px;margin:0;color:#233b34}
+.google-place-extra-filters{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+.google-places-dialog.places-discovery .google-place-radius{display:grid;gap:6px;font-size:12px;color:#526a61}.google-places-dialog.places-discovery .google-place-radius select{margin:0;min-height:46px}
+.google-places-dialog.places-discovery .google-place-open-filter{display:flex;gap:8px;min-height:46px;align-items:center;font-size:12px;color:#526a61;font-weight:500}.google-place-open-filter input{flex:none}
+.google-places-dialog.places-discovery .google-places-submit{width:100%;min-height:50px;margin:0;border-radius:13px;font-size:14px;border-color:#176b60;background:#176b60;color:#fff;box-shadow:0 4px 12px #176b6015}
+.google-places-status{margin:0 22px;padding:10px 0;font-size:12px;color:#526a61;line-height:1.9;border-top:1px solid #e0e9e3}
+.places-discovery .google-places-results{padding:0 22px 12px}.google-places-empty{display:grid;justify-items:center;text-align:center;gap:8px;border:1px dashed #cddcd5;border-radius:18px;padding:22px 16px;margin:10px 0;background:#ffffff80;color:#526a61}.google-places-empty-icon{font:36px/1.2 Arial,sans-serif;color:#176b60}.google-places-empty strong{font-size:14px;color:#233b34}.google-places-empty p{font-size:12px;margin:0;max-width:360px}
+.places-discovery .google-place-card{border-radius:18px;border-color:#e0e9e3;padding:18px;margin:12px 0;box-shadow:0 3px 16px #163b2910}.google-place-card-heading small{font-size:11px;color:#6c8075}.google-place-card-heading h3{font-size:17px;line-height:1.9;margin-top:3px}
+.google-place-address{font-size:12px;color:#526a61;line-height:1.9}.google-place-badges{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 16px}.google-place-badges>span{display:inline-flex;padding:4px 9px;border-radius:8px;font-size:11px;background:#f0f3ef;color:#526a61}.google-place-rating{background:#fff4df!important;color:#865e1c!important}.google-place-opening.is-open{background:#e8f2ed;color:#176b60}
+.places-discovery .google-place-actions{display:flex;flex-wrap:wrap;gap:8px}.places-discovery .google-place-actions>button{flex:1;min-width:115px;border-radius:10px;font-size:12px}.google-places-dialog.places-discovery .google-place-actions>.google-place-add{background:#176b60;border-color:#176b60;color:#fff;font-weight:700}.places-discovery .google-place-actions>a{font-size:12px;display:flex;align-items:center;min-height:44px;padding:0 5px;order:3}
+.places-discovery>footer{padding:15px 22px 18px;margin:0;font-size:10px;line-height:1.9;background:#f7f8f4;border-color:#e0e9e3}
+@media(max-width:600px){
+ .google-places-dialog.places-discovery{width:calc(100% - 16px);max-height:calc(100dvh - 16px);margin:auto;border-radius:22px}
+ .places-discovery>header{padding:14px 16px}.google-places-heading h2{font-size:18px}
+ .google-places-dialog.places-discovery .google-places-form{padding:16px;gap:16px}.places-discovery .google-places-results{padding-inline:16px}.google-places-status{margin-inline:16px}.places-discovery>footer{padding:14px 16px}
+ .google-places-dialog.places-discovery :is(.google-places-search input,.google-place-radius select){font-size:16px}
+ .google-place-card-heading h3{font-size:16px}.google-place-extra-filters{gap:10px}.google-place-chip>span{padding-inline:13px;font-size:12px}.google-place-scope>span{font-size:12px}
+}
+.places-discovery .google-place-chips{scrollbar-width:none!important}.places-discovery .google-place-chips::-webkit-scrollbar{display:none}
+.google-place-refinement{width:100%;margin:0;border:0;padding:0;background:transparent;box-shadow:none}
+.google-place-refinement>summary{cursor:pointer;color:#176b60;font-size:14px;padding:4px 0;list-style-position:inside}
+.google-place-refinement-fields{display:flex;flex-direction:column;gap:18px;padding-top:12px;min-width:0}
+.google-place-context{margin:0;padding:12px 22px 0;color:#526a61;font-size:14px}
+.places-alternatives .google-places-form{padding-block:10px!important}
+.places-alternatives .google-places-status{font-size:14px}
+.places-alternatives .google-place-card :is(h3,p){font-size:16px}
+.places-alternatives .google-place-card .google-place-actions button{font-size:14px}
+.places-alternatives .google-place-choice{display:grid;gap:10px}
+.places-alternatives .google-place-choice label{display:grid;gap:6px;align-items:stretch}
+.places-alternatives .google-place-choice input{font-size:16px}
+.map-day-plan li>a{display:block;color:#176b60;font-size:13px;padding:6px}
+body[data-map-workspace] .workspace-map.is-detail .map-trip-content .map-day-plan:not([hidden]){display:block}
+
+/* Trip information is a single closed-by-default panel beside map display. */
+body[data-map-workspace] .workspace-map .map-controls-dock{position:absolute;z-index:610;left:12px;right:auto;width:min(440px,calc(100% - 24px));display:grid;grid-template-columns:1fr 1fr;gap:8px;box-sizing:border-box}
+body[data-map-workspace] .workspace-map .map-controls-dock>details{position:static!important;inset:auto!important;width:auto!important;max-width:none!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+body[data-map-workspace] .workspace-map .map-controls-dock>details>summary{display:flex;align-items:center;justify-content:center;min-height:46px;height:100%;gap:8px;padding:8px 10px;border:1px solid #d5e3dc;border-radius:13px;background:#fff;color:#176b60;font:700 12px/1.6 IRANSans,Tahoma,sans-serif;box-sizing:border-box;list-style:none;cursor:pointer}
+body[data-map-workspace] .workspace-map .map-controls-dock>details>summary::-webkit-details-marker{display:none}
+body[data-map-workspace] .workspace-map .map-controls-dock>details>summary::after{content:none}
+body[data-map-workspace] .workspace-map .map-control-label{min-width:0;text-align:center;overflow-wrap:break-word}
+body[data-map-workspace] .workspace-map .map-control-chevron{display:block;width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:transform .15s ease}
+body[data-map-workspace] .workspace-map .map-controls-dock>details[open]>summary{display:flex!important;background:#176b60;color:white}
+body[data-map-workspace] .workspace-map .map-controls-dock>details[open]>summary .map-control-chevron{transform:rotate(180deg)}
+body[data-map-workspace] .workspace-map .map-controls-dock :is(.map-options-body,.map-trip-content){position:absolute;top:var(--map-tools-body-top,54px);left:0;right:0;width:100%;box-sizing:border-box;max-height:var(--map-tools-body-height,calc(100dvh - 300px));overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:#f7f8f4;border:1px solid #d5e3dc;border-radius:15px;box-shadow:0 9px 30px #18352d25;padding:0 12px 12px;scrollbar-width:thin}
+body[data-map-workspace] .workspace-map .map-controls-dock .map-options-body{display:flex;flex-direction:column;overflow:hidden;padding:0}
+body[data-map-workspace] .workspace-map .map-options-header{flex:0 0 auto;min-height:44px;box-sizing:border-box;padding:10px 12px}
+body[data-map-workspace] .workspace-map .map-options-scroll{flex:1 1 auto;min-height:0;max-height:none!important;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable;scroll-padding-block:10px 20px;padding:0 12px 20px}
+body[data-map-workspace] .workspace-map .map-options-scroll:focus-visible{outline:2px solid #176b60;outline-offset:-3px}
+body[data-map-workspace] .workspace-map .map-trip-header{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;background:#f7f8f4;z-index:3;color:#233b34;font-size:13px}
+body[data-map-workspace] .workspace-map .map-trip-header button{width:38px;min-height:38px;padding:0;margin:0;border:1px solid #d5e3dc;border-radius:50%;background:#fff;color:#176b60;font:24px Arial,sans-serif}
+body[data-map-workspace] .workspace-map .map-trip-content :is(.map-live-step,.map-status,.google-turn-banner,.google-navigation-eta,.google-route-options,.google-navigation-recenter,.map-day-plan,.map-legend){position:static!important;inset:auto!important;min-width:0!important;width:100%!important;max-width:none!important;max-height:none!important;margin:8px 0!important;box-sizing:border-box;transform:none!important;box-shadow:none!important;pointer-events:auto}
+body[data-map-workspace] .workspace-map .map-trip-content :is(.map-live-step,.map-status,.google-turn-banner,.google-navigation-eta,.google-route-options,.google-navigation-recenter,.map-day-plan)[hidden]{display:none!important}
+body[data-map-workspace] .workspace-map .map-trip-content .map-live-step:not([hidden]){display:flex;padding:10px;font-size:12px;gap:8px;border-radius:12px}
+body[data-map-workspace] .workspace-map .map-trip-content .map-live-step strong{font-size:12px;min-width:0;overflow-wrap:anywhere;white-space:normal}
+body[data-map-workspace] .workspace-map .map-trip-content .map-live-step button{min-width:72px;min-height:44px;padding:8px;font-size:11px}
+body[data-map-workspace] .workspace-map .map-trip-content .google-navigation-eta:not([hidden]){display:flex;padding:10px;font-size:12px}
+body[data-map-workspace] .workspace-map .map-trip-content .google-turn-banner:not([hidden]){padding:10px;font-size:12px}
+body[data-map-workspace] .workspace-map .map-trip-content .google-route-options:not([hidden]){display:flex;overflow:auto}
+body[data-map-workspace] .workspace-map .map-radio-slot{margin:8px 0 0;padding:10px 0 0;border-top:1px solid #d5e3dc;background:transparent;box-shadow:none}
+body[data-map-workspace] .workspace-map .map-radio-slot>button{width:100%;min-height:44px;font:12px IRANSans,Tahoma,sans-serif;background:#fff;color:#176b60;border:1px solid #d5e3dc;border-radius:10px;padding:8px}
+body[data-map-workspace] .workspace-map .map-toolbar{align-items:flex-start}
+body[data-map-workspace] .workspace-map .map-heading{flex:1;min-width:0;max-width:none}
+body[data-map-workspace] .workspace-map .map-actions{flex:none}
+@media(max-width:600px){body[data-map-workspace] .workspace-map .map-heading{padding:9px 11px}body[data-map-workspace] .workspace-map .map-heading strong{font-size:12px;max-height:3.4em;white-space:normal;line-height:1.7}body[data-map-workspace] .workspace-map .map-eyebrow{display:none}body[data-map-workspace] .workspace-map .map-actions button{font-size:10px;min-height:40px;padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){body[data-map-workspace] .workspace-map .map-control-chevron{transition:none}}
+/* Forecast stays inside the existing scrollable information dock. */
+body[data-map-workspace] .workspace-map .trip-conditions{position:static!important;inset:auto!important;margin:10px 0!important;padding:0!important;width:100%!important;max-width:none!important;max-height:none!important;border:1px solid #d5e3dc!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important;color:#233b34;box-sizing:border-box}
+body[data-map-workspace] .workspace-map .trip-conditions[hidden]{display:none!important}
+body[data-map-workspace] .workspace-map .trip-conditions>summary{padding:12px;font:700 14px/1.7 IRANSans,Tahoma,sans-serif;cursor:pointer;color:#176b60;background:none!important;min-height:44px;box-sizing:border-box}
+body[data-map-workspace] .workspace-map .trip-conditions-body{padding:0 12px 12px;min-width:0}
+body[data-map-workspace] .workspace-map .trip-conditions-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:14px}
+body[data-map-workspace] .workspace-map .trip-conditions-actions button{margin:0;padding:7px 10px;min-height:40px;width:auto;border:1px solid #c5dbd2;border-radius:9px;background:#eef7f2;color:#176b60;font:inherit;cursor:pointer}
+body[data-map-workspace] .workspace-map .trip-weather-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body[data-map-workspace] .workspace-map .trip-weather-card{display:flex;flex-direction:column;gap:5px;min-width:0;padding:10px 8px;border:1px solid #dce8e1;border-radius:10px;background:#f3f8f5;overflow-wrap:anywhere;font-size:14px;line-height:1.7}
+body[data-map-workspace] .workspace-map .trip-weather-card small{font-size:13px;color:#52675e}
+body[data-map-workspace] .workspace-map .trip-weather-temperature{font-size:23px;font-weight:700;color:#176b60}
+body[data-map-workspace] .workspace-map .trip-conditions :is(.trip-weather-advice,.trip-road-summary){position:static;margin:10px 0;padding:9px;background:#f5f8f6;border-radius:8px;font-size:14px;line-height:1.9;overflow-wrap:anywhere}
+body[data-map-workspace] .workspace-map .trip-conditions [data-level=caution]{background:#fff4db;color:#684c0b}
+body[data-map-workspace] .workspace-map .trip-weather-meta{margin:8px 0;color:#52675e;font-size:13px;line-height:1.9}
+body[data-map-workspace] .workspace-map :is(.trip-weather-note,.trip-weather-sources){display:block;font-size:13px;line-height:1.9;margin-top:8px;color:#52675e}
+body[data-map-workspace] .workspace-map .trip-weather-sources a{color:#176b60;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:350px){body[data-map-workspace] .workspace-map .trip-weather-cards{grid-template-columns:1fr}}

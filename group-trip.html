@@ -1,0 +1,85 @@
+<!doctype html><html lang="fa" dir="rtl"><head><script src="/api-origin.js"></script>
+<link rel="stylesheet" href="/styles-5aefeb3f5b.css">
+<script src="./shared/page-loading.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>سفرهای من | همسفر</title>
+<link rel="modulepreload" href="/assets/js/workspace-6FRWO5HC.js">
+
+
+<link rel="stylesheet" href="./vendor/leaflet/leaflet.css"><link rel="stylesheet" href="/styles-eecd6159cd.css">
+
+<link rel="preload" href="./fonts/IRANSansWeb.woff2" as="font" type="font/woff2" crossorigin>
+
+
+
+<link rel="preload" href="./fonts/IRANSansWeb_Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="./hamsafar-symbol.png">
+<link rel="apple-touch-icon" href="./hamsafar-symbol.png">
+</head><body>
+<div id="hamsafar-page-loader" aria-label="بارگذاری همسفر">
+  <div class="page-loader-brand"><img loading="lazy" decoding="async" src="./hamsafar-symbol.png" alt="" width="56" height="56"><span>همسفر</span></div>
+  <span class="page-loader-spinner" aria-hidden="true"></span>
+  <p id="page-loader-message" role="status" aria-live="polite">در حال آماده‌سازی همسفر…</p>
+  <div id="page-loader-recovery" hidden>
+    <button id="page-loader-retry" type="button">تلاش دوباره</button>
+    <button id="page-loader-continue" type="button">نمایش صفحهٔ فعلی</button>
+  </div>
+</div>
+<header><nav class="wrap"><a href="./" class="hamsafar-logo-link"><span class="hamsafar-logo-symbol" aria-hidden="true"><img loading="lazy" decoding="async" src="./hamsafar-logo-pin-v2.png" alt="" width="2160" height="720" decoding="async"></span><span class="hamsafar-logo-name">همسفر</span></a><a href="./group-trip.html">سفرهای من</a><a href="./my-companions.html">سفرهایی که به آن دعوت شده‌ام</a></nav></header>
+<main class="wrap group-page">
+<h1 id="group-title">سفرهای من</h1><p id="group-status" role="status"></p>
+<form class="group-panel" id="group-entry" hidden>
+<label>نام تو<input name="name" required maxlength="60" autocomplete="given-name"></label>
+<button class="primary" id="group-enter"></button>
+</form>
+<section class="group-panel" id="group-planner-sessions" hidden><div class="saved-plans-heading"><h2>برنامه‌های من</h2><a href="./" class="saved-plan-create">＋ برنامهٔ تازه</a></div><p class="hint">برنامه‌های ذخیره‌شده روی این دستگاه</p><ul id="group-saved-plans"></ul><p id="group-saved-empty" class="group-empty" hidden>هنوز برنامه‌ای ذخیره نکرده‌ای. اولین سفرت را بساز.</p></section>
+<dialog id="group-delete-dialog" aria-labelledby="group-delete-title">
+<h2 id="group-delete-title">تأیید حذف</h2>
+<p id="group-delete-message"></p>
+<p id="group-delete-error" role="alert"></p>
+<div class="links"><button id="group-delete-back" type="button" autofocus>انصراف</button><button id="group-delete-confirm" class="group-delete" type="button">حذف</button></div>
+</dialog>
+<section class="group-panel" id="group-list" hidden><h2>سفرهای مشترک</h2><p id="group-list-empty" class="group-empty" role="status">در حال دریافت سفرهای مشترک…</p><ul id="group-links" class="experience-masonry"></ul><a href="./">چیدن برنامهٔ سفر</a></section>
+<section class="group-panel" id="group-local-plan" hidden>
+<div class="links"><a href="?local=1#group-planner-sessions">بازگشت به برنامه‌های سفر</a><button id="group-local-offline" type="button">دریافت بستهٔ آفلاین سفر</button><a id="group-local-resume" class="road-cta group-resume-cta" hidden><span class="group-resume-icon" aria-hidden="true">↻</span><span>این برنامه را مجدداً فعال کن</span></a></div>
+<ol id="group-local-days"></ol>
+</section>
+<section class="group-panel" id="group-plan" hidden>
+<h2>برنامهٔ مشترک</h2><a id="group-chat" class="road-cta">گفت‌وگوی سفر</a><div id="group-overview"></div><p id="group-role" class="hint"></p><div class="links"><button id="group-offline" type="button">دریافت بستهٔ آفلاین سفر</button><a id="group-resume" class="road-cta group-resume-cta" hidden><span class="group-resume-icon" aria-hidden="true">↻</span><span>این برنامه را مجدداً فعال کن</span></a></div><p class="hint">نسخهٔ ذخیره‌شده بدون اینترنت باز می‌شود؛ برای دریافت تغییرات برگزارکننده، دوباره ذخیره کن.</p><p id="group-current"></p><ol id="group-stops"></ol>
+<form id="group-edit-form" hidden>
+<label>توقف برای ویرایش<select name="stop"></select></label>
+<label>عنوان توقف<input name="title" required maxlength="180"></label>
+<label>ساعت<input name="time" type="time"></label>
+<label>نام مکان روی نقشه<input name="map" maxlength="180"></label>
+<div class="links"><button>به‌روزرسانی توقف</button><button type="button" id="group-step">انتخاب به‌عنوان توقف جاری</button></div>
+</form>
+</section>
+<section class="group-panel" id="group-invite" hidden>
+<h2>دعوت همسفرها</h2><p>هر همسفر با حساب دارای دسترسی به اپ، این QR را اسکن می‌کند، نامش را می‌نویسد و عضو همین سفر می‌شود.</p>
+<label>لینک دعوت<input id="group-link" readonly dir="ltr"></label>
+<div class="links"><button id="group-copy" type="button">کپی لینک</button><button id="group-share" type="button" hidden>اشتراک‌گذاری</button></div>
+<canvas id="group-qr" aria-label="کد QR دعوت" role="img"></canvas>
+</section>
+<section class="group-panel" id="group-members" hidden><h2>اعضای سفر</h2><ul id="group-member-list"></ul></section>
+<section class="group-panel" id="group-meet" hidden>
+<h2>قرار بعدی</h2><div id="group-meeting"></div>
+<form id="group-meeting-form" hidden>
+<label>نام محل قرار<input name="label" required maxlength="160" placeholder="مثلاً ورودی اصلی بازار"></label>
+<label>تاریخ و ساعت به وقت تهران<input type="datetime-local" name="at" required></label>
+<div class="group-pair"><label>عرض جغرافیایی<input name="lat" type="number" step="any" min="-90" max="90" required></label>
+<label>طول جغرافیایی<input name="lng" type="number" step="any" min="-180" max="180" required></label></div>
+<div class="links"><button type="button" id="group-location">استفاده از موقعیت فعلی</button><button class="primary">ثبت قرار</button></div>
+</form>
+</section>
+<section class="group-panel" id="group-album" hidden>
+<h2 id="group-album-title">عکس‌ها و یادداشت‌ها</h2>
+<form id="group-post-form">
+<label>توقف<select name="stop"></select></label>
+<label>نوع نوشته<select name="kind"><option value="memory">خاطرهٔ سفر</option><option value="suggestion">پیشنهاد برای برنامه</option></select></label>
+<label>یادداشت<textarea name="note" maxlength="1500" rows="3"></textarea></label>
+<label id="group-photo-label">عکس<input type="file" name="photo" accept="image/*"></label>
+<button class="primary">ثبت برای گروه</button>
+</form>
+<div id="group-posts"></div>
+</section>
+<button id="group-close" type="button" hidden>پایان سفر گروهی</button>
+</main><script type="module" src="/assets/js/group-trip-HBIEDLJ6.js"></script><script defer src="./vendor/leaflet/leaflet.js"></script><script type="module" src="/assets/js/workspace-6FRWO5HC.js"></script></body></html>

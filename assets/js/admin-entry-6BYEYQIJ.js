@@ -1,0 +1,1 @@
+var n=document.getElementById("admin-entry");n&&fetch("/api/admin/access").then(t=>t.json()).then(({admin:t})=>{n.hidden=!t}).catch(()=>{});var e=document.getElementById("site-notice");e&&fetch("/api/site-notice").then(t=>t.json()).then(({announcement:t})=>{t&&(e.textContent=t,e.hidden=!1)}).catch(()=>{});

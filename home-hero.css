@@ -1,0 +1,49 @@
+/* Restore the original illustrated journey, with a shorter translucent home banner. */
+body.planner-workspace .workspace-content>.home-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-start;height:auto;min-height:330px;padding:18px 24px 108px;background:#e8f2ed;background-image:none}
+.home-hero-photo{position:absolute;inset:0;z-index:0;display:block;pointer-events:none}
+.home-hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 72%}
+body.planner-workspace .workspace-content>.home-hero:before{z-index:1;pointer-events:none;background:linear-gradient(180deg,#f5fbf526 0%,#f6faf008 50%,transparent 100%)}
+body.planner-workspace .home-hero .workspace-trip-cover{position:relative!important;inset:auto;width:100%!important;max-width:600px;margin:0 auto;padding:18px;z-index:2;display:flex;flex-direction:column;gap:0;border:1px solid #ffffffb8;border-radius:20px;background:linear-gradient(135deg,#ffffffa8,#f0f8f080)!important;box-shadow:0 8px 26px #244a3620;backdrop-filter:blur(8px) saturate(110%);-webkit-backdrop-filter:blur(8px) saturate(110%)}
+body.planner-workspace .home-hero .workspace-trip-cover h1{order:0;color:#193e33!important;font-size:clamp(24px,2.1vw,29px)!important;font-weight:700;line-height:1.55!important;max-width:100%;text-shadow:none}
+body.planner-workspace .home-hero .workspace-trip-cover>p{order:1;color:#365b4e!important;font-size:13px!important;line-height:1.9;margin:5px 0 12px!important}
+body.planner-workspace .home-hero .workspace-trip-actions{order:2;display:flex;align-items:center;gap:9px;flex-wrap:wrap;width:100%}
+body.planner-workspace .home-hero .workspace-cover-start{min-height:44px;padding:9px 16px;width:auto;font-size:13px;line-height:1.8;border-radius:11px}
+body.planner-workspace .home-hero .workspace-cover-links{order:3;display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin-top:7px}
+body.planner-workspace .home-hero .workspace-cover-explore,body.planner-workspace .home-hero #sample{display:inline-flex;align-items:center;min-height:32px;padding:3px 0;margin:0;border:0;background:transparent!important;box-shadow:none;color:#245846!important;font-size:11px;line-height:1.8;font-weight:400;text-decoration:none;width:auto}
+body.planner-workspace .home-hero .workspace-cover-explore:hover,body.planner-workspace .home-hero #sample:hover{text-decoration:underline;text-underline-offset:4px}
+body.planner-workspace .home-hero.has-trip .workspace-cover-links{display:none}
+@supports not (backdrop-filter:blur(1px)){body.planner-workspace .home-hero .workspace-trip-cover{background:#f6fcf2df!important}}
+@media(max-width:1150px) and (min-width:1001px){body.planner-workspace .workspace-content>.home-hero{padding-inline:18px}body.planner-workspace .home-hero .workspace-trip-cover{padding:16px}}
+@media(max-width:600px){
+ body.planner-workspace .workspace-content>.home-hero{min-height:340px;height:auto;padding:16px 18px 104px;align-items:flex-start}
+ body.planner-workspace .home-hero .workspace-trip-cover{padding:16px;border-radius:18px}
+ body.planner-workspace .home-hero .workspace-trip-cover h1{font-size:24px!important;line-height:1.55!important}
+ body.planner-workspace .home-hero .workspace-trip-cover>p{font-size:13px!important;margin:5px 0 12px!important}
+ body.planner-workspace .home-hero .workspace-trip-actions .workspace-cover-start{flex:1 1 125px;min-height:44px;font-size:13px;padding:9px 11px}
+ body.planner-workspace .home-hero .workspace-cover-links{gap:3px 12px;margin-top:6px}
+ body.planner-workspace .home-hero .workspace-cover-explore,body.planner-workspace .home-hero #sample{font-size:10px;min-height:32px}
+}
+@media(max-width:360px){body.planner-workspace .workspace-content>.home-hero{padding:14px 14px 94px;min-height:330px}body.planner-workspace .home-hero .workspace-trip-cover{padding:15px}body.planner-workspace .home-hero .workspace-trip-cover h1{font-size:22px!important}}
+
+/* A saved trip opens with a compact summary and a shortcut to its days. */
+body.planner-workspace .workspace-content>.home-hero.has-trip {
+ min-height:0;
+ padding:18px clamp(12px,3vw,24px);
+}
+body.planner-workspace .home-hero.has-trip .home-hero-photo img {object-position:center 58%}
+body.planner-workspace .home-hero.has-trip .workspace-trip-cover {
+ background:#f7fbf6f5!important;
+}
+body.planner-workspace .home-hero.has-trip .workspace-cover-start:not(.workspace-cover-itinerary):not(.workspace-trip-cancel) {
+ background:#fff!important;
+ border-color:#c4d7cc!important;
+ color:#21483b!important;
+}
+body.planner-workspace .home-hero .workspace-cover-links a,
+body.planner-workspace .home-hero #sample {
+ min-height:44px;
+ font-size:12px;
+}
+@media(max-width:600px){
+ body.planner-workspace .home-hero .workspace-trip-actions .workspace-cover-itinerary {flex-basis:100%}
+}

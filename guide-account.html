@@ -1,0 +1,48 @@
+<!doctype html><html lang="fa" dir="rtl"><head><script src="/api-origin.js"></script>
+<link rel="stylesheet" href="/styles-e5a8434fe7.css">
+<script src="./shared/page-loading.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حساب سفرهای راهنمادار | همسفر</title>
+<link rel="modulepreload" href="/assets/js/workspace-6FRWO5HC.js">
+<style>
+main{padding-top:18px}main section{margin:20px 0}.guide-card{background:white;border:1px solid var(--line);padding:16px;margin:10px 0;border-radius:14px}.guide-card p{white-space:pre-wrap;overflow-wrap:anywhere}.guide-card form,#guide-publish{margin:12px 0 0;box-shadow:none}.guide-card form label{display:inline-block;margin:0 0 8px 12px}
+</style>
+<link rel="stylesheet" href="./vendor/leaflet/leaflet.css"><link rel="stylesheet" href="/styles-eecd6159cd.css">
+
+<link rel="preload" href="./fonts/IRANSansWeb.woff2" as="font" type="font/woff2" crossorigin>
+
+
+
+<link rel="preload" href="./fonts/IRANSansWeb_Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="./hamsafar-symbol.png">
+<link rel="apple-touch-icon" href="./hamsafar-symbol.png">
+</head><body>
+<div id="hamsafar-page-loader" aria-label="بارگذاری همسفر">
+  <div class="page-loader-brand"><img loading="lazy" decoding="async" src="./hamsafar-symbol.png" alt="" width="56" height="56"><span>همسفر</span></div>
+  <span class="page-loader-spinner" aria-hidden="true"></span>
+  <p id="page-loader-message" role="status" aria-live="polite">در حال آماده‌سازی همسفر…</p>
+  <div id="page-loader-recovery" hidden>
+    <button id="page-loader-retry" type="button">تلاش دوباره</button>
+    <button id="page-loader-continue" type="button">نمایش صفحهٔ فعلی</button>
+  </div>
+</div>
+<header><nav class="wrap"><a href="./" class="hamsafar-logo-link"><span class="hamsafar-logo-symbol" aria-hidden="true"><img loading="lazy" decoding="async" src="./hamsafar-logo-pin-v2.png" alt="" width="2160" height="720" decoding="async"></span><span class="hamsafar-logo-name">همسفر</span></a><a href="./my-companions.html">سفرهایی که به آن دعوت شده‌ام</a><a href="./city.html">گردش در شهر</a><a href="./experiences.html#trip-experiences">سفرهایی که دیگران تجربه کرده‌اند</a></nav></header>
+<main class="wrap">
+<h1>حساب سفرهای راهنمادار</h1><p></p>
+<p id="app-web" hidden><a href="https://raftani-iran.butteryverbena1.chatgpt.site/guide-account.html">باز کردن بخش آنلاین حساب سفرهای راهنمادار</a></p>
+<div id="guide-market" hidden>
+<details><summary>می‌خواهم راهنما باشم و مسیر منتشر کنم</summary>
+<form id="guide-publish">
+<div class="fields"><label>نام نمایشی<input name="name" required maxlength="60"></label><label>عنوان مسیر<input name="title" required maxlength="100"></label><label>مبدأ<input name="origin" required maxlength="60"></label><label>مقصد<input name="destination" required maxlength="60"></label><label>راه تماس قابل نمایش<input name="contact" required maxlength="120"></label></div>
+<label>برنامهٔ سفر و توقف‌ها<textarea name="plan" required maxlength="3000" rows="4"></textarea></label>
+<label>تعهد پشتیبانی و زمان پاسخ‌گویی<textarea name="support" required maxlength="500" rows="2" placeholder="مثلاً پشتیبانی تلفنی از ۸ تا ۲۰ در روز سفر"></textarea></label>
+<p class="hint">پیش‌نویس خصوصی می‌ماند. بعد از اجرای واقعی، گزارش اجرا را از صفحهٔ همیاران برای بررسی بفرست.</p>
+<button class="primary">ذخیرهٔ پیش‌نویس</button>
+</form></details>
+<p id="market-status" role="status"></p><p id="market-signin" hidden><a href="/signin-with-chatgpt" target="_top">ورود به حساب همسفر</a></p>
+<section><h2>مسیرهای منتشرشده توسط راهنماها</h2><div id="market-routes"></div></section>
+<section id="market-reservations"><h2>رزروهای من</h2><p><a href="./restaurant-reservations.html">رزروهای میز و غذای من</a> · <a href="./accommodations.html#stay-my-bookings">رزروهای اقامت من</a></p><p class="hint">مسیرهایی که برای هماهنگی با راهنما انتخاب کرده‌ای اینجا نمایش داده می‌شوند. برای قطعی کردن رزرو با راهنما هماهنگ کن.</p><div id="market-trips"></div></section>
+<section id="market-history"><h2>سفرهایی که تا حال رفته‌ام</h2><div id="market-completed"></div><p><a href="./travel-profile.html#journal">دیدن سفرهای ثبت‌شده در دفتر سفر</a></p></section>
+<section id="market-payments"><h2>پرداخت‌های من</h2><p>پرداخت آنلاین در همسفر هنوز فعال نشده است.</p></section>
+<section><h2>کارنامهٔ راهنما</h2><p id="market-income"></p><p class="hint">سهم درآمد پس از تأیید پرداخت و تکمیل سفر منظور می‌شود. پرداخت و تسویه در این نسخه هنوز فعال نیست.</p></section>
+</div></main>
+<script type="module" src="/assets/js/guide-market-JO4JUQZV.js"></script><script type="module" src="/assets/js/android-links-3WZO7NTP.js"></script><script defer src="./vendor/leaflet/leaflet.js"></script><script type="module" src="/assets/js/workspace-6FRWO5HC.js"></script></body></html>

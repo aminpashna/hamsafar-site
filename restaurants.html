@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><script src="/api-origin.js"></script>
+<link rel="stylesheet" href="/styles-8f698aa28a.css">
+<script src="./shared/page-loading.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رستوران‌ها | همسفر</title>
+<meta name="description" content="ثبت رستوران، منوی دیجیتال و مدیریت رزرو میز و غذا در همسفر.">
+<link rel="preload" href="./fonts/IRANSansWeb.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/IRANSansWeb_Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="./hamsafar-symbol.png">
+<link rel="apple-touch-icon" href="./hamsafar-symbol.png">
+
+
+
+
+
+
+
+<link rel="stylesheet" href="./vendor/leaflet/leaflet.css"><link rel="stylesheet" href="/styles-6b5e129532.css">
+</head>
+<body class="accommodation-page restaurant-page">
+<div id="hamsafar-page-loader" aria-label="بارگذاری همسفر">
+  <div class="page-loader-brand"><img loading="lazy" decoding="async" src="./hamsafar-symbol.png" alt="" width="56" height="56"><span>همسفر</span></div>
+  <span class="page-loader-spinner" aria-hidden="true"></span>
+  <p id="page-loader-message" role="status" aria-live="polite">در حال آماده‌سازی همسفر…</p>
+  <div id="page-loader-recovery" hidden>
+    <button id="page-loader-retry" type="button">تلاش دوباره</button>
+    <button id="page-loader-continue" type="button">نمایش صفحهٔ فعلی</button>
+  </div>
+</div>
+<header><nav class="wrap"><a href="./">همسفر</a><a href="./restaurants.html">رستوران‌ها</a></nav></header><main class="wrap"><h1>رستوران‌های همسفر</h1><p class="stay-intro">یک میز در مسیر تو؛ منو را ببین، زمانت را انتخاب کن و اگر خواستی غذایت را هم از قبل سفارش بده.</p><p><a href="./restaurant-reservations.html">رزروهای رستوران من</a></p><details id="rated-restaurants" class="stay-panel rated-restaurants">
+<summary>کشف رستوران با امتیاز بالاتر از ۴٫۵ در گوگل</summary>
+<p>برای یک شهر یا حوالی مسیر جاده‌ای در ایران جست‌وجو کن. نتیجه‌ها زنده و جدا از فهرست رزرو همسفرند.</p>
+<form id="rated-restaurant-search" class="rated-search">
+ <label>نوع جست‌وجو<select name="mode"><option value="city">در شهر</option><option value="road">نزدیک مسیر جاده‌ای</option></select></label>
+ <div id="rated-city-fields" class="rated-location-fields"><label>شهر یا محدوده<input name="city" maxlength="100" placeholder="مثلاً یزد" required></label></div>
+ <div id="rated-road-fields" class="rated-location-fields" hidden><label>مبدأ<input name="origin" maxlength="100" placeholder="مثلاً تهران" disabled></label><label>مقصد<input name="destination" maxlength="100" placeholder="مثلاً قم" disabled></label></div>
+ <button type="submit">جست‌وجوی زنده</button>
+</form>
+<p id="rated-restaurant-status" role="status" aria-live="polite"></p>
+<section id="rated-restaurant-results" aria-label="نتیجه‌های زندهٔ گوگل" hidden>
+ <div class="rated-google-credit"><img loading="lazy" decoding="async" src="./vendor/google-maps/attribution.svg" alt="Google Maps" translate="no"></div>
+ <ul id="rated-restaurant-list"></ul>
+</section>
+<p><a href="./register-restaurant.html">ثبت رستوران توسط مالک یا مدیر</a> · <a href="./maps-info.html">شرایط استفاده و حریم خصوصی نقشه</a></p>
+</details><section class="stay-panel"><form id="food-search" class="stay-search"><label>مقصد، نام یا سبک غذا<input type="search" name="q" placeholder="مثلاً شیراز، غذای محلی یا نام رستوران" maxlength="100"></label><label>امکانات<select name="amenity"><option value="">همه امکانات</option></select></label><label>حداکثر قیمت یک غذا (تومان)<input type="number" name="maxPrice" min="0" step="1000"></label><label>تاریخ مراجعه<input name="date" type="date"></label><label>وعده<select name="service"><option value="lunch">ناهار</option><option value="dinner">شام</option><option value="breakfast">صبحانه</option></select></label><label>ساعت ورود<input type="time" step="900" name="time"></label><label>تعداد نفرات<input type="number" name="guests" min="1" max="100" value="2"></label><div class="stay-actions"><button class="primary" type="submit">جستجوی رستوران</button><button type="reset">پاک کردن فیلترها</button><button type="button" id="food-map-toggle">نمایش روی نقشه</button></div><p class="stay-help">برای بررسی میز خالی، تاریخ و ساعت را با هم انتخاب کن. بدون تاریخ، همه رستوران‌های منتشرشده نمایش داده می‌شوند.</p></form></section><div id="food-directory-map" class="stay-map" hidden></div><div id="food-directory-error" class="stay-error" role="alert"></div><p id="food-directory-status" role="status">در حال دریافت رستوران‌ها…</p><div id="food-directory" class="stay-grid"></div><button id="food-more" type="button" hidden>نمایش بیشتر</button></main><script defer src="./vendor/leaflet/leaflet.js"></script><script type="module" src="/assets/js/workspace-6FRWO5HC.js"></script><script type="module" src="/assets/js/restaurants-WQV7BITB.js"></script><script type="module" src="/assets/js/rated-restaurants-PTBSTQXN.js"></script></body></html>

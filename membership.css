@@ -1,0 +1,19 @@
+.subscriber-badge{display:inline-block;font-size:.68rem;font-weight:600;line-height:1.7;padding:2px 7px;border-radius:20px;background:#fff0d4;color:#71500c;white-space:nowrap}
+.planner-workspace .trip-section-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important;overflow:visible}
+.planner-workspace .trip-section-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;min-width:0!important;width:100%;box-sizing:border-box;padding:8px 4px;white-space:normal;touch-action:manipulation}
+.trip-tab-inactive{display:none!important}
+[role="tabpanel"]{scroll-margin-top:90px}
+.subscriber-notice{padding:16px;margin:14px 0;border:1px solid #e6d5ab;border-radius:14px;background:#fff9ed;color:#594820;font-size:.9rem}
+.subscriber-notice p{line-height:1.9;margin:8px 0}
+.subscriber-notice .links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.subscriber-notice a,.subscriber-notice button{min-height:44px;padding:8px 12px}
+.subscriber-notice.is-member{background:#eef8f2;color:#185d51;border-color:#c4e0d2}
+.subscriber-locked{opacity:.78;user-select:none}
+.subscriber-locked input,.subscriber-locked button,.subscriber-locked select{cursor:not-allowed}
+#travel-services{margin-top:18px}
+.membership-page{font-family:IRANSans,sans-serif;background:#f7f8f4;color:#24483e;margin:0}
+.membership-page main{max-width:680px;margin:24px auto;padding:20px}
+.membership-page section{background:white;border:1px solid #d7e1dc;padding:24px;border-radius:18px;margin:16px 0}
+.membership-page input{box-sizing:border-box;width:100%;min-height:44px;padding:10px;border-radius:10px;border:1px solid #c6d4cf}
+.membership-page button,.membership-page a{display:inline-block;min-height:44px;padding:10px;color:#176b60}
+@media(max-width:600px){.subscriber-notice{padding:12px}.trip-section-tabs button{font-size:12px!important}.subscriber-badge{font-size:9px;padding:2px 4px}.membership-page main{padding:12px}}

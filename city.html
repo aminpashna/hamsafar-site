@@ -1,0 +1,52 @@
+<!doctype html><html lang="fa" dir="rtl">
+<head><script src="/api-origin.js"></script>
+<link rel="stylesheet" href="/styles-197573a70c.css">
+<script src="./shared/page-loading.js"></script>
+<link rel="preload" href="./fonts/IRANSansWeb.woff2" as="font" type="font/woff2" crossorigin><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>گردش در شهر | همسفر</title>
+<link rel="modulepreload" href="/assets/js/workspace-6FRWO5HC.js">
+<link rel="stylesheet" href="./vendor/leaflet/leaflet.css"><link rel="stylesheet" href="/styles-eecd6159cd.css">
+
+
+
+
+<link rel="preload" href="./fonts/IRANSansWeb_Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="./hamsafar-symbol.png">
+<link rel="apple-touch-icon" href="./hamsafar-symbol.png">
+</head>
+<body>
+<div id="hamsafar-page-loader" aria-label="بارگذاری همسفر">
+  <div class="page-loader-brand"><img loading="lazy" decoding="async" src="./hamsafar-symbol.png" alt="" width="56" height="56"><span>همسفر</span></div>
+  <span class="page-loader-spinner" aria-hidden="true"></span>
+  <p id="page-loader-message" role="status" aria-live="polite">در حال آماده‌سازی همسفر…</p>
+  <div id="page-loader-recovery" hidden>
+    <button id="page-loader-retry" type="button">تلاش دوباره</button>
+    <button id="page-loader-continue" type="button">نمایش صفحهٔ فعلی</button>
+  </div>
+</div>
+
+<header><nav class="wrap"><a href="./" class="hamsafar-logo-link"><span class="hamsafar-logo-symbol" aria-hidden="true"><img loading="lazy" decoding="async" src="./hamsafar-logo-pin-v2.png" alt="" width="2160" height="720" decoding="async"></span><span class="hamsafar-logo-name">همسفر</span></a><a href="./">سفر جاده‌ای</a><a href="./my-companions.html">سفرهایی که به آن دعوت شده‌ام</a><a href="./city.html" aria-current="page">گردش در شهر</a><a href="./experiences.html">تجربه‌ها</a></nav></header>
+<div class="hero city-hero"><div class="wrap"><h1>چند ساعت برای شهر خودت</h1><p>برنامهٔ گردش ساعتی در شهر دلخواهت، با توجه به سلیقه و وقتی که داری.</p></div></div>
+<main class="wrap">
+<form id="city-form">
+<label class="travel-prompt">دوست داری چه کار کنی؟
+<textarea id="city-prompt" rows="3" maxlength="750" placeholder="مثلاً جمعه ۴ ساعت وقت دارم، با بچه‌ام می‌رم غرب تهران. خرید، شهربازی و غذا می‌خوایم."></textarea></label>
+<div class="fields city-fields">
+<label>شهر<input id="city-choice" list="city-suggestions" value="تهران" maxlength="100" required placeholder="نام شهر، مثلاً باکو یا استانبول"></label>
+<datalist id="city-suggestions"><option value="تهران"><option value="اصفهان"><option value="شیراز"><option value="مشهد"><option value="باکو"><option value="استانبول"></datalist>
+<label>شروع گردش<input id="city-start" type="time" value="16:00" required></label>
+<label>مدت پیش‌فرض (دقیقه)<input id="city-duration" type="number" value="240" min="30" max="480" required aria-describedby="city-hint"></label>
+<label>تاریخ گردش (اختیاری)<input id="city-date" type="date"></label>
+</div>
+<p id="city-hint" class="hint">اگر در توضیح بگویی «۴ ساعت وقت دارم»، همسفر همان زمان را در نظر می‌گیرد. مبدأ برنامه اولین محل گردش است.</p>
+<button class="primary">برنامهٔ گردش را بساز</button>
+<p id="city-status" role="status" class="hint"></p>
+</form>
+<section id="city-result" hidden aria-labelledby="city-title">
+<div class="city-result-head"><div><h2 id="city-title"></h2><p class="hint" id="city-summary"></p></div><div class="links"><button id="city-alternative" type="button">پیشنهاد دیگر</button><button id="city-go" class="primary" type="button">بزن بریم</button></div></div>
+<p id="city-go-status" role="status" class="hint"></p>
+<p class="hint" id="city-intent"></p><p id="city-description"></p><p class="hint" id="city-missing"></p><ol id="city-timeline"></ol>
+<p class="hint">زمان جابه‌جایی تقریبی است. پیش از حرکت، ساعت کاری و ظرفیت محل‌ها را برای همان روز بررسی کن.</p>
+</section>
+</main>
+<script type="module" src="/assets/js/city-page-PJPCMDC2.js"></script><script type="module" src="/assets/js/android-links-3WZO7NTP.js"></script>
+<script defer src="./vendor/leaflet/leaflet.js"></script><script type="module" src="/assets/js/workspace-6FRWO5HC.js"></script></body></html>

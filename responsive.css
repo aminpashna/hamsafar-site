@@ -1,0 +1,185 @@
+/* Shared sizing and layout, loaded after each page's component and brand styles. */
+:root{--control-height:44px}
+body[data-map-workspace] :is(.workspace-content,main,section,article,form,.fields>*,.links>*,.actions>*){min-width:0}
+body[data-map-workspace] :is(h1,h2,h3,h4,p,li,label,legend){overflow-wrap:break-word}
+body[data-map-workspace] :is(img,video,canvas,audio){max-width:100%}
+/* Leaflet positions its renderer in an absolutely positioned, zero-width pane. */
+.leaflet-container .leaflet-pane > canvas{max-width:none;max-height:none}
+body[data-map-workspace] :is(input,select,textarea){max-width:100%}
+body[data-map-workspace] :is(.links,.actions){align-items:center;gap:10px;flex-wrap:wrap}
+body[data-map-workspace] :is(button,.road-cta,.experience-action){line-height:1.7;white-space:normal}
+body[data-map-workspace] :is(.road-cta,.experience-action){box-sizing:border-box;min-height:var(--control-height);display:inline-flex;align-items:center;justify-content:center;border-radius:11px;text-align:center;text-decoration:none}
+body[data-map-workspace] .secondary-content{font-size:14px;line-height:1.9}
+body[data-map-workspace] .secondary-content :is(h1,h2,h3){line-height:1.75}
+body[data-map-workspace] .secondary-content h2{font-size:20px}
+body[data-map-workspace] .secondary-content h3{font-size:16px}
+body[data-map-workspace] .secondary-content :is(label,.hint){font-size:13px}
+body[data-map-workspace] .secondary-content :is(input,select,textarea){font-size:15px;min-height:44px}
+body[data-map-workspace] .secondary-content :is(input[type=checkbox],input[type=radio]){width:19px;height:19px;min-height:19px;display:inline-block;vertical-align:middle;padding:0;flex-shrink:0}
+body[data-map-workspace] .secondary-content button{font-size:13px;min-height:44px}
+body[data-map-workspace] .secondary-content :is(.vip-route-button,.vip-filters button,.experience-filters button){color:var(--brand-ink);background:var(--brand-white);border-color:var(--brand-line)}
+body[data-map-workspace] .secondary-content :is(.vip-filters button,.experience-filters button)[aria-pressed=true]{color:#fff;background:var(--brand-primary);border-color:var(--brand-primary)}
+/* Shared tabs for trip sections, travel days and secondary pages. */
+body[data-map-workspace] :is(.trip-section-tabs,.secondary-tabs,#day-nav){display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-height:60px;padding:8px;scroll-padding-inline:8px;overflow-x:auto;overflow-y:hidden;background:var(--brand-canvas);border-color:var(--brand-line);scrollbar-width:none;box-sizing:border-box}
+body[data-map-workspace] :is(.trip-section-tabs,.secondary-tabs,#day-nav)::-webkit-scrollbar{display:none}
+body[data-map-workspace] :is(.trip-section-tabs,.secondary-content .secondary-tabs,#day-nav)>:is(button,a){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;flex:1 0 auto;align-self:auto;min-height:44px;padding:9px 12px;margin:0;border:1px solid var(--brand-line)!important;border-radius:11px!important;background:var(--brand-white)!important;color:var(--brand-muted)!important;font-family:inherit;font-size:13px;font-weight:500;line-height:1.7;white-space:nowrap;text-align:center;text-decoration:none}
+body[data-map-workspace] :is(.trip-section-tabs,.secondary-content .secondary-tabs,#day-nav)>:is(button,a):is(.is-active,[aria-selected=true],[aria-current]:not([aria-current=false])){color:var(--brand-white)!important;background:var(--brand-primary)!important;border-color:var(--brand-primary)!important;font-weight:700}
+body[data-map-workspace] :is(.trip-section-tabs,.secondary-content .secondary-tabs,#day-nav)>:is(button,a):hover{border-color:var(--brand-primary)!important}
+body.planner-workspace .schedule-description{min-width:0;line-height:1.9}
+body.planner-workspace .schedule-actions{display:flex;align-items:stretch;flex-wrap:wrap;gap:8px;margin-block-start:10px}
+body.planner-workspace .schedule-row .schedule-actions>:is(a,button){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;max-width:100%;margin:0;padding:8px 12px;border:1px solid var(--brand-line);border-radius:10px;background:var(--brand-soft);color:var(--brand-primary);font-family:inherit;font-size:12px;font-weight:500;line-height:1.7;text-align:center;text-decoration:none;white-space:normal}
+.secondary-content [role=tabpanel]{scroll-margin-top:80px}
+body[data-map-workspace] .secondary-content [role=tabpanel][hidden]{display:none!important}
+body[data-map-workspace] .secondary-content>.workspace-list-cover{min-height:0;height:auto;padding:24px 30px 12px;background:var(--brand-canvas)}
+body[data-map-workspace] .workspace-list-cover .secondary-cover-card{position:relative!important;inset:auto;width:100%;max-width:1040px;margin:auto;padding:0;background:transparent!important;border:0;box-shadow:none}
+body[data-map-workspace] .workspace-list-cover h1{font-size:26px!important;margin:3px 0;background:none;padding:0}
+body[data-map-workspace] .workspace-list-cover .workspace-cover-eyebrow{display:none}
+body[data-map-workspace] .workspace-list-cover p{font-size:14px!important;margin:3px 0!important;background:none;padding:0}
+/* Saved plans are cards, not mixed inline text and buttons. */
+body[data-workspace-page=group-trip] #group-planner-sessions{padding:0;background:transparent;border:0}
+.saved-plans-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.secondary-content .saved-plans-heading h2{margin:0}
+.saved-plan-create{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:13px;font-weight:500;white-space:nowrap}
+body #group-saved-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0 0;padding:0;list-style:none}
+body #group-saved-plans>.saved-plan-card{display:flex;flex-direction:column;gap:12px;margin:0;padding:20px;border:1px solid var(--brand-line);border-radius:16px;background:var(--brand-white);min-width:0}
+.saved-plan-heading{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+body .secondary-content .saved-plan-heading h3{margin:0;font-size:16px;line-height:1.9;overflow-wrap:anywhere}
+.saved-plan-heading h3 a{text-decoration:none;color:var(--brand-ink)}
+.saved-plan-heading h3 a:hover{text-decoration:underline}
+.saved-plan-badge{display:inline-flex;align-items:center;min-height:26px;padding:2px 9px;border-radius:8px;background:var(--brand-soft);color:var(--brand-primary);font-size:11px;line-height:1.8}
+.saved-plan-badge.is-current{background:var(--brand-primary);color:#fff}
+.saved-plan-badge.is-past{background:#f0f2ef;color:var(--brand-muted)}
+body .secondary-content .saved-plan-meta{font-size:13px;color:var(--brand-muted);margin:0;line-height:1.9}
+.saved-plan-actions{display:flex;gap:10px;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid #e5ece7}
+body .secondary-content .saved-plan-open{display:flex;flex:1;align-items:center;justify-content:center;min-height:44px;padding:9px 12px;border:1px solid var(--brand-primary);border-radius:10px;color:#fff;background:var(--brand-primary);font-size:13px;font-weight:500;text-align:center;text-decoration:none}
+body .secondary-content .saved-plan-actions .group-delete{flex:0 0 auto;margin:0;min-height:44px;padding:9px 14px;font-size:12px;font-weight:500;border-radius:10px}
+body .group-empty{border:1px dashed var(--brand-line);border-radius:14px;background:var(--brand-white);padding:24px 18px;text-align:center;color:var(--brand-muted)}
+body .secondary-content #group-links.experience-masonry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;columns:auto}
+body .secondary-content #group-links.experience-masonry>li{display:flex;flex-direction:column;margin:0;min-width:0;width:100%;padding:0;border:1px solid var(--brand-line);background:#fff;border-radius:16px;overflow:hidden}
+body .secondary-content #group-links.experience-masonry>li>a{font-size:14px;display:block;flex:1;min-height:0}
+body .secondary-content #group-links.experience-masonry .experience-cover{width:100%;height:180px;aspect-ratio:16/10;object-fit:cover}
+body .secondary-content #group-links.experience-masonry .experience-preview-info{padding:14px}
+body .secondary-content #group-links.experience-masonry .experience-preview-info h3{font-size:16px}
+body .secondary-content #group-links.experience-masonry .experience-preview-info p{font-size:13px}
+body .secondary-content #group-links.experience-masonry .group-delete{align-self:flex-end;margin:0 14px 14px;font-size:12px}
+body .secondary-content #group-links .shared-trip-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:0 14px 14px;margin-top:auto}
+body .secondary-content #group-links .shared-trip-actions .group-resume-cta{display:inline-flex;flex:1 1 190px;gap:8px;min-height:44px;padding:9px 12px;box-sizing:border-box;border-radius:11px;font-size:13px;text-align:center;white-space:normal}
+body .secondary-content #group-links .shared-trip-actions .group-delete{align-self:auto;min-height:44px;margin:0;padding:9px 12px}
+/* Keep individual component layouts intact, with readable field labels and text. */
+body .secondary-content .vip-route-button{border-radius:16px;padding:0;text-align:start;overflow:hidden}
+body .secondary-content .vip-route-title{font-size:15px}
+body .secondary-content .vip-place,body .secondary-content .vip-route-action{font-size:12px}
+body .secondary-content .experience-filters{max-width:100%}
+body .secondary-content .experience-filters>label{display:grid;gap:5px}
+body .secondary-content .account-card .links>a{min-height:44px;display:inline-flex;align-items:center;padding:6px 10px;background:var(--brand-soft);border-radius:9px;text-decoration:none}
+body .secondary-content .guide-card label{max-width:100%}
+body .secondary-content .guide-card input{width:100%}
+body[data-map-workspace] dialog{max-width:calc(100vw - 24px);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box}
+body[data-map-workspace] dialog h2{line-height:1.8;font-size:20px}
+body[data-map-workspace] dialog .links{display:flex;flex-wrap:wrap}
+@media(max-width:1000px){
+ body #group-saved-plans{grid-template-columns:1fr}
+ body[data-map-workspace] .secondary-content>main.wrap{padding-inline:20px}
+}
+@media(max-width:600px){
+ body[data-map-workspace]>.workspace-header{padding-inline:12px;gap:8px;flex-wrap:nowrap}
+ body[data-map-workspace] .workspace-brand{gap:7px;font-size:20px;flex-shrink:0}
+ body[data-map-workspace] .workspace-brand small{font-size:8px}
+ body[data-map-workspace] .workspace-emblem{width:30px;height:34px;flex-shrink:0}
+ body[data-map-workspace] .workspace-header-actions{gap:6px;min-width:0}
+ body[data-map-workspace] .workspace-header .workspace-create-link,body[data-map-workspace] .workspace-header .workspace-primary{font-size:12px!important;padding:9px 11px;min-height:42px;white-space:nowrap}
+ body[data-map-workspace] .workspace-header .chat-notifications summary{min-height:42px;padding:7px;font-size:12px;white-space:nowrap}
+ body[data-map-workspace] .secondary-content>main.wrap{padding:20px 16px 30px}
+ body[data-map-workspace] .secondary-content h2{font-size:19px}
+ body[data-map-workspace] .secondary-content :is(input,select,textarea){font-size:16px}
+ body[data-map-workspace] .secondary-content :is(button,.road-cta,.experience-action){font-size:14px}
+ body[data-map-workspace] .secondary-content :is(.hint,label){font-size:13px}
+ body[data-map-workspace] .secondary-tabs{padding:9px 16px;min-height:64px;gap:7px;scroll-padding-inline:16px}
+ body[data-map-workspace] .secondary-content .secondary-tabs button{font-size:13px;padding:9px 13px}
+ body[data-map-workspace] .secondary-content>.workspace-list-cover{padding:20px 16px 12px;min-height:0}
+ body[data-map-workspace] .workspace-list-cover h1{font-size:23px!important}
+ body[data-map-workspace] .workspace-list-cover p{font-size:13px!important}
+ body .secondary-content #group-links.experience-masonry{grid-template-columns:1fr}
+ body #group-saved-plans>.saved-plan-card{padding:16px;gap:11px}
+ body .secondary-content .saved-plan-heading h3{font-size:16px}
+ body .secondary-content .saved-plan-actions .group-delete{font-size:12px}
+ body .secondary-content :is(.vip-gallery,#experience-results.vip-gallery){columns:2;column-gap:12px}
+ body .secondary-content .vip-route-title{font-size:14px}
+ body .secondary-content .vip-route-body{padding:10px}
+ body .secondary-content .vip-place,body .secondary-content .vip-route-action{font-size:11px}
+ body .secondary-content #chat-compose{flex-wrap:wrap}
+ body .secondary-content #chat-compose label{flex-basis:100%}
+ body .secondary-content #chat-compose button{margin-inline-start:auto}
+ body[data-map-workspace] .map-toolbar{align-items:flex-start}
+ body[data-map-workspace] .map-heading{min-width:0;flex:1}
+ body[data-map-workspace] .map-heading strong{max-width:100%;white-space:normal;font-size:12px;line-height:1.7}
+ body[data-map-workspace] .map-actions{flex:0 0 auto;flex-direction:column;gap:5px}
+ body[data-map-workspace] .map-actions button{min-height:38px;max-width:110px;font-size:10px;padding:7px 9px}
+ body[data-map-workspace] .map-display-options{top:114px}
+ body[data-map-workspace] .map-legend{top:114px;font-size:9px}
+ body[data-map-workspace] .map-display-options[open]{max-height:calc(100% - 180px);overflow-y:auto}
+}
+@media(max-width:360px){
+ body[data-map-workspace] .workspace-header .workspace-create-link,body[data-map-workspace] .workspace-header .workspace-primary{padding-inline:8px;font-size:11px!important}
+ body[data-map-workspace] .workspace-header .chat-notifications summary{font-size:11px;gap:3px;padding:6px}
+ body[data-map-workspace] .workspace-header .chat-notifications summary svg{width:18px;height:18px}
+ body[data-map-workspace] .workspace-brand{font-size:18px;gap:5px}
+ body[data-map-workspace] .workspace-brand small{font-size:7px}
+ body[data-map-workspace] .workspace-emblem{width:26px;height:30px}
+ body[data-map-workspace] .secondary-content>main.wrap{padding-inline:12px}
+ body .secondary-content :is(.vip-gallery,#experience-results.vip-gallery){columns:1}
+ body[data-map-workspace] .map-heading strong{font-size:11px}
+ body[data-map-workspace] .map-actions button{max-width:95px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body[data-map-workspace] *{scroll-behavior:auto}}
+/* These controls override the broad secondary-page action color. */
+body[data-map-workspace] .secondary-content :is(button.vip-route-button,.vip-filters button,.experience-filters button){background:var(--brand-white)!important;color:var(--brand-ink)!important;border-color:var(--brand-line)!important}
+body[data-map-workspace] .secondary-content :is(.vip-filters button,.experience-filters button)[aria-pressed=true]{background:var(--brand-primary)!important;color:var(--brand-white)!important;border-color:var(--brand-primary)!important}
+body[data-map-workspace] .secondary-content button.vip-route-button:hover{background:var(--brand-soft)!important;border-color:var(--brand-primary)!important}
+body[data-map-workspace] .secondary-content .vip-route-button .vip-place{color:var(--brand-muted)}
+body[data-map-workspace] .secondary-content .vip-route-button .vip-route-action{color:var(--brand-primary)}
+body[data-map-workspace] .vip-detail form button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;border-radius:50%;padding:0;line-height:1;font-size:20px}
+/* The manual map uses its own inline toolbar, outside the shared map overlay. */
+body.manual-workspace .map-panel>.map-heading{max-width:none;background:none;box-shadow:none;border:0;padding:0;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+body.manual-workspace .map-panel>.map-heading strong{font-size:14px;white-space:nowrap;flex:none}
+body.manual-workspace .map-panel>.map-heading button{font-size:13px;min-height:44px;padding:8px 12px;max-width:65%;margin:0}
+body.manual-workspace{font-size:14px}
+body.manual-workspace #map-status{font-size:13px;line-height:1.9}
+body.manual-workspace .map-panel .leaflet-control-attribution{font-size:9px;line-height:1.5;white-space:normal}
+@media(max-width:600px){body.manual-workspace #map{height:260px}body.manual-workspace.workspace-map-open #map{height:auto}body.manual-workspace .map-panel{padding:14px}body.manual-workspace .map-panel>.map-heading button{font-size:12px;padding-inline:10px}}
+
+.workspace-map.is-detail :is(.map-display-options,.map-legend){display:none}
+
+/* Real IRANSans lettering and the standalone route pin, without a tile or underline. */
+body .hamsafar-logo-link,body[data-map-workspace] .workspace-header .hamsafar-logo-link{display:inline-flex;direction:rtl;align-items:center;justify-content:center;flex:0 0 auto;width:168px;height:56px;padding:0;margin:0;gap:9px;line-height:1;text-decoration:none;background:transparent;border:0;border-radius:8px;color:var(--brand-primary,#176b60)}
+body .hamsafar-logo-link .hamsafar-logo-name{display:block;flex:none;font-family:IRANSans,Tahoma,Arial,sans-serif!important;font-size:32px;font-weight:700;font-style:normal;letter-spacing:0;line-height:1.6;color:inherit;white-space:nowrap}
+body .hamsafar-logo-link .hamsafar-logo-symbol{display:block;position:relative;overflow:hidden;flex:0 0 auto;width:29px;height:38px;background:transparent}
+body .hamsafar-logo-link .hamsafar-logo-symbol img{display:block;position:absolute;width:620.69%;height:157.895%;max-width:none;left:-479.31%;top:-30.702%;object-fit:fill;border:0;border-radius:0}
+body .hamsafar-logo-link:focus-visible{outline:3px solid var(--brand-primary);outline-offset:2px}
+@media(max-width:600px){body .hamsafar-logo-link,body[data-map-workspace] .workspace-header .hamsafar-logo-link{width:146px;height:46px;gap:7px}body .hamsafar-logo-link .hamsafar-logo-name{font-size:28px}body .hamsafar-logo-link .hamsafar-logo-symbol{width:24.4px;height:32px}}
+@media(max-width:360px){body .hamsafar-logo-link,body[data-map-workspace] .workspace-header .hamsafar-logo-link{width:128px;height:42px;gap:6px}body .hamsafar-logo-link .hamsafar-logo-name{font-size:25px}body .hamsafar-logo-link .hamsafar-logo-symbol{width:22.2px;height:29px}}
+
+/* Invitations share the compact saved-trip layout and action sizing. */
+body[data-workspace-page=my-companions] .companions-heading{width:100%;gap:16px;align-items:center}
+body[data-workspace-page=my-companions] .companions-heading>div{min-width:0;flex:1}
+body[data-workspace-page=my-companions] .companions-heading p{color:var(--brand-muted)}
+body[data-workspace-page=my-companions] #companions-refresh{min-height:44px;padding:9px 14px;border-radius:10px;font-size:13px;white-space:nowrap}
+body[data-workspace-page=my-companions] .companions-grid{gap:16px}
+body[data-workspace-page=my-companions] .invited-trip-card{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:16px}
+body[data-workspace-page=my-companions] .invited-trip-card .saved-plan-heading h2{margin:0;font-size:16px;line-height:1.9}
+body[data-workspace-page=my-companions] .invited-trip-card h2 a{color:var(--brand-ink);text-decoration:none}
+body[data-workspace-page=my-companions] .invited-trip-card h2 a:hover{text-decoration:underline}
+body[data-workspace-page=my-companions] .invited-trip-card .saved-plan-actions{flex-wrap:wrap;margin-top:auto}
+body[data-workspace-page=my-companions] .invited-trip-chat{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 12px;box-sizing:border-box;border:1px solid var(--brand-line);border-radius:10px;font-size:13px;text-decoration:none;background:var(--brand-white);color:var(--brand-primary)}
+@media(max-width:600px){
+ body[data-workspace-page=my-companions] .companions-heading{align-items:stretch;gap:12px}
+ body[data-workspace-page=my-companions] #companions-refresh{align-self:flex-start}
+ body[data-workspace-page=my-companions] .invited-trip-card{padding:16px;gap:11px}
+}
+
+@media (hover: hover) and (pointer: fine) {
+ body[data-map-workspace] #day-nav {scrollbar-width:thin;scrollbar-color:#658779 #eaf3ed;scroll-behavior:auto}
+ body[data-map-workspace] #day-nav::-webkit-scrollbar {display:block;height:8px}
+ body[data-map-workspace] #day-nav::-webkit-scrollbar-thumb {background:#658779;border-radius:8px}
+ body[data-map-workspace] #day-nav::-webkit-scrollbar-track {background:#eaf3ed;border-radius:8px}
+}

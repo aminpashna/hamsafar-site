@@ -1,0 +1,43 @@
+<!doctype html><html lang="fa" dir="rtl"><head><script src="/api-origin.js"></script>
+<link rel="stylesheet" href="/styles-f8d46ce6f0.css">
+<script src="./shared/page-loading.js"></script>
+<link rel="preload" href="./fonts/IRANSansWeb.woff2" as="font" type="font/woff2" crossorigin><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>سفرهای آماده | همسفر</title>
+<link rel="modulepreload" href="/assets/js/workspace-6FRWO5HC.js">
+<link rel="stylesheet" href="./vendor/leaflet/leaflet.css"><link rel="stylesheet" href="/styles-eecd6159cd.css">
+
+
+
+
+<link rel="preload" href="./fonts/IRANSansWeb_Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="./hamsafar-symbol.png">
+<link rel="apple-touch-icon" href="./hamsafar-symbol.png">
+</head>
+<body>
+<div id="hamsafar-page-loader" aria-label="بارگذاری همسفر">
+  <div class="page-loader-brand"><img loading="lazy" decoding="async" src="./hamsafar-symbol.png" alt="" width="56" height="56"><span>همسفر</span></div>
+  <span class="page-loader-spinner" aria-hidden="true"></span>
+  <p id="page-loader-message" role="status" aria-live="polite">در حال آماده‌سازی همسفر…</p>
+  <div id="page-loader-recovery" hidden>
+    <button id="page-loader-retry" type="button">تلاش دوباره</button>
+    <button id="page-loader-continue" type="button">نمایش صفحهٔ فعلی</button>
+  </div>
+</div>
+<header><nav class="wrap"><a href="./" class="hamsafar-logo-link"><span class="hamsafar-logo-symbol" aria-hidden="true"><img loading="lazy" decoding="async" src="./hamsafar-logo-pin-v2.png" alt="" width="2160" height="720" decoding="async"></span><span class="hamsafar-logo-name">همسفر</span></a><a href="./">سفر جاده‌ای</a><a href="./ready.html" aria-current="page">سفرهای آماده</a><a href="./my-companions.html">سفرهایی که به آن دعوت شده‌ام</a><a href="./city.html">گردش در شهر</a></nav></header>
+<div class="hero ready-hero"><div class="wrap"><h1>می‌خوای همه‌چیز رو از قبل برات رزرو کنم؟</h1><p>تو فقط از سفر لذت ببر.</p></div></div>
+<main class="wrap ready-main">
+<section aria-labelledby="ready-title"><h2 id="ready-title">سفرهای آمادهٔ کاشان</h2><p class="hint">از تهران · دو روز و یک شب</p><div id="ready-cards" class="style-grid"></div></section>
+<section id="ready-detail" hidden aria-labelledby="package-title">
+<h2 id="package-title"></h2><p id="package-desc"></p>
+<div id="package-days" class="package-days"></div>
+<form id="ready-form">
+<h3>درخواست هماهنگی پیش از سفر</h3>
+<div class="fields"><label>روز حرکت<input id="ready-date" type="date" required></label><label>تعداد نفرات<input id="ready-people" type="number" min="1" max="20" value="2" required></label><label>بودجهٔ کل گروه (میلیون تومان)<input id="ready-budget" type="number" min="1" max="1000000" step="0.5" placeholder="اختیاری"></label></div>
+<fieldset class="ready-services"><legend>چه چیزهایی را هماهنگ کنیم؟</legend><label><input type="checkbox" name="service" value="stay" checked> اقامت یک‌شبه</label><label><input type="checkbox" name="service" value="meal" checked> میز شام</label><label><input type="checkbox" name="service" value="guide"> راهنمای محلی</label><label><input type="checkbox" name="service" value="insurance"> بیمهٔ سفر</label><label><input type="checkbox" name="service" value="doctor"> پزشک همراه سفر</label></fieldset>
+<label>خواسته‌های ویژه<textarea id="ready-note" rows="2" maxlength="400" placeholder="مثلاً اتاق آرام، صندلی کودک یا غذا بدون گوشت"></textarea></label>
+<p class="hint">زمان‌بندی نمونه است. قیمت نهایی، ظرفیت و شرایط لغو باید از تأمین‌کننده تأیید شود.</p>
+<button class="primary">آماده‌کردن درخواست</button>
+</form>
+<p id="ready-status" role="status" class="hint"></p>
+<div id="ready-draft" hidden><label>متن درخواست هماهنگی<textarea id="ready-message" readonly rows="6"></textarea></label><div class="links"><button type="button" id="ready-copy">کپی درخواست</button><button type="button" id="ready-share" hidden>اشتراک‌گذاری درخواست</button><a id="ready-load" href="./">باز کردن برنامه در «بزن بریم»</a></div></div>
+</section></main>
+<script type="module" src="/assets/js/ready-page-AJDIXKVI.js"></script><script defer src="./vendor/leaflet/leaflet.js"></script><script type="module" src="/assets/js/workspace-6FRWO5HC.js"></script></body></html>

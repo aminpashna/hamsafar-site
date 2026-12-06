@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><script src="/api-origin.js"></script>
+<link rel="stylesheet" href="/styles-8f698aa28a.css">
+<script src="./shared/page-loading.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>جزئیات اقامتگاه | همسفر</title>
+<meta name="description" content="ثبت و مدیریت اقامتگاه در همسفر؛ موقعیت، امکانات، قیمت و تقویم رزرو.">
+<link rel="preload" href="./fonts/IRANSansWeb.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/IRANSansWeb_Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="./hamsafar-symbol.png">
+<link rel="apple-touch-icon" href="./hamsafar-symbol.png">
+
+
+
+
+
+
+
+<link rel="stylesheet" href="./vendor/leaflet/leaflet.css"><link rel="stylesheet" href="/styles-297c0953c3.css">
+
+
+
+
+
+
+
+</head>
+<body class="accommodation-page">
+<div id="hamsafar-page-loader" aria-label="بارگذاری همسفر">
+  <div class="page-loader-brand"><img loading="lazy" decoding="async" src="./hamsafar-symbol.png" alt="" width="56" height="56"><span>همسفر</span></div>
+  <span class="page-loader-spinner" aria-hidden="true"></span>
+  <p id="page-loader-message" role="status" aria-live="polite">در حال آماده‌سازی همسفر…</p>
+  <div id="page-loader-recovery" hidden>
+    <button id="page-loader-retry" type="button">تلاش دوباره</button>
+    <button id="page-loader-continue" type="button">نمایش صفحهٔ فعلی</button>
+  </div>
+</div>
+<header><nav class="wrap"><a href="./">همسفر</a><a href="./accommodations.html">اقامتگاه‌ها</a></nav></header><main class="wrap"><h1 id="stay-title">جزئیات اقامتگاه</h1><p class="stay-breadcrumb"><a id="stay-back-to-results" href="./accommodations.html">بازگشت به اقامتگاه‌ها</a></p><div id="stay-detail-error" class="stay-error" role="alert"></div><div id="stay-detail" hidden><p id="stay-meta"></p><div id="stay-gallery"></div><section id="stay-room-choices" class="room-sale-panel room-sale-section room-sale-customer" hidden aria-labelledby="stay-room-choices-title"></section><div class="stay-layout"><div class="stay-info-area"><nav id="stay-info-nav" aria-label="بخش‌های معرفی اقامتگاه"></nav>
+<section id="stay-about-section" class="stay-panel stay-info-panel"><h2>دربارهٔ اقامتگاه</h2><p id="stay-description" class="stay-description"></p><div id="stay-specs"></div></section>
+<section id="stay-features-section" class="stay-panel stay-info-panel"><h2>امکانات و خدمات</h2><div id="stay-detail-amenities" class="stay-feature-groups"></div><div id="stay-extra-details" class="stay-info-notes"></div></section>
+<section id="stay-location-section" class="stay-panel stay-info-panel"><h2>موقعیت اقامتگاه</h2><div id="stay-location-note" class="stay-location-note"></div><div id="stay-detail-map" class="stay-map" aria-label="نقشهٔ موقعیت اقامتگاه"></div></section>
+<section id="stay-rules-section" class="stay-panel stay-info-panel"><h2>قوانین و ساعات پذیرش</h2><div id="stay-detail-rules"></div></section></div><aside class="stay-panel stay-booking-panel"><h2>انتخاب روزهای اقامت</h2><p id="stay-starting-price"></p><form id="stay-booking-form"><div class="stay-fields"><label>تاریخ ورود<input type="date" name="arrival" required></label><label>تاریخ خروج<input type="date" name="departure" required></label><label>تعداد کل مهمان (همه بزرگسالان و کودکان)<input type="number" name="guests" min="1" value="2" required></label></div><label>سن کودکان (اختیاری)<input name="childrenAges" inputmode="decimal" maxlength="200" placeholder="مثلاً ۳، ۸"><small class="stay-help">سن هر کودک را با ویرگول جدا کن. کودکان را در تعداد کل مهمان هم حساب کن.</small></label><div id="stay-guest-calendar" class="stay-calendar"></div><button id="stay-check-price" type="button">بررسی موجودی و قیمت</button><div id="stay-room-step" class="stay-room-step" aria-live="polite"></div><div id="stay-room-checkout"><div id="stay-price-breakdown"></div><div class="stay-fields"><label>نام و نام خانوادگی<input name="name" autocomplete="name" required maxlength="100"></label><label>موبایل پاسخ‌گو<input name="phone" type="tel" autocomplete="tel" dir="ltr" required maxlength="11" placeholder="09xxxxxxxxx"></label><label class="wide">توضیح یا درخواست از میزبان<textarea name="note" rows="3" maxlength="1000"></textarea></label></div><label class="stay-check"><input type="checkbox" name="acceptRules" required> قیمت، ساعات پذیرش، ظرفیت و قوانین لغو رزرو را خوانده‌ام و می‌پذیرم.</label><p class="stay-help">ثبت درخواست بدون پرداخت آنلاین است. درباره ودیعه و شیوه پرداخت با میزبان هماهنگ کن. هیچ تراکنش بانکی در این صفحه انجام نمی‌شود.</p><button type="submit" class="primary" id="stay-book-submit" disabled>ابتدا موجودی و قیمت را بررسی کن</button></div><div id="stay-booking-result" role="status"></div></form></aside></div></div> <p id="profile-status" hidden role="status">در حال دریافت اطلاعات اقامتگاه…</p>
+ <article id="profile" hidden>
+  <div class="profile-heading"><div><span class="profile-badge">معرفی‌شده در همسفر</span><h1 id="profile-title"></h1><p id="profile-subtitle"></p></div><div id="profile-quick-actions" class="profile-quick-actions"></div></div>
+  <div class="profile-grid">
+   <section id="profile-photos" class="profile-panel" aria-labelledby="profile-photos-heading">
+    <div class="stay-surface-heading"><h2 id="profile-photos-heading">عکس‌های اقامتگاه</h2><small id="profile-photo-count"></small></div><div id="profile-gallery"></div>
+   </section>
+   <section class="profile-panel" aria-labelledby="profile-info">
+    <h2 id="profile-info">اطلاعات اقامتگاه</h2>
+    <dl id="profile-facts"></dl>
+    <p id="profile-description" hidden></p>
+    <p class="profile-note">معرفی در فهرست به معنی تأیید مجوز، فعالیت یا امکان رزرو نیست.</p>
+   </section>
+   <section class="profile-panel profile-location" aria-labelledby="profile-location-heading">
+    <h2 id="profile-location-heading">موقعیت</h2>
+    <p id="profile-location-note"></p>
+    <div id="profile-map" hidden aria-label="نقشهٔ موقعیت اقامتگاه"></div>
+    <div id="profile-links" class="profile-actions"></div>
+   </section>
+  </div>
+ </article>
+</main><dialog id="stay-lightbox" class="stay-photo-dialog" aria-label="گالری عکس‌های اقامتگاه">
+ <div class="stay-photo-dialog-content">
+  <div class="stay-photo-dialog-top"><button type="button" data-stay-close aria-label="بستن گالری" autofocus>بستن</button><p class="stay-photo-counter" data-stay-counter aria-live="polite"></p></div>
+  <div class="stay-photo-stage" data-stay-stage><img loading="lazy" decoding="async" data-stay-image alt=""></div>
+  <div class="stay-photo-dialog-meta"><p data-stay-caption></p><p data-stay-credit class="stay-photo-credit"></p></div>
+  <div class="stay-photo-dialog-navigation" data-stay-navigation hidden><button type="button" data-stay-prev>عکس قبلی</button><button type="button" data-stay-next>عکس بعدی</button></div>
+  <div class="stay-photo-thumbs" data-stay-thumbs aria-label="انتخاب عکس" hidden></div>
+ </div>
+</dialog><script defer src="./vendor/leaflet/leaflet.js"></script><script type="module" src="/assets/js/workspace-6FRWO5HC.js"></script><script type="module" src="/assets/js/accommodation-detail-D7XD4YWO.js"></script></body></html>

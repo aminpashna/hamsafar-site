@@ -1,0 +1,1 @@
+var c=(t,e="",n="")=>Object.assign(document.createElement(t),{textContent:e,className:n}),r=new Intl.NumberFormat("fa-IR"),a=t=>r.format(t)+" تومان",s=(t,e)=>Object.assign(c("a",t),{href:e});function b(t,e,n=""){let o=c("button",t,n);return o.type="button",o.addEventListener("click",e),o}export{c as a,r as b,a as c,s as d,b as e};

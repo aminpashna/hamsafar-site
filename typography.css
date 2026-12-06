@@ -1,0 +1,14 @@
+@font-face{font-family:IRANSans;src:url('./fonts/IRANSansWeb.woff2') format('woff2'),url('./fonts/IRANSansWeb.woff') format('woff');font-style:normal;font-weight:100 400;font-display:swap}
+@font-face{font-family:IRANSans;src:url('./fonts/IRANSansWeb_Medium.woff2') format('woff2'),url('./fonts/IRANSansWeb_Medium.woff') format('woff');font-style:normal;font-weight:500 600;font-display:swap}
+@font-face{font-family:IRANSans;src:url('./fonts/IRANSansWeb_Bold.woff2') format('woff2'),url('./fonts/IRANSansWeb_Bold.woff') format('woff');font-style:normal;font-weight:700 900;font-display:swap}
+:root{--font-fa:IRANSans,Tahoma,Arial,sans-serif;font-family:var(--font-fa);font-synthesis:none}
+body,body[data-map-workspace]{font-family:var(--font-fa)}
+button,input,select,textarea,body[data-map-workspace] button,body[data-map-workspace] input,body[data-map-workspace] select,body[data-map-workspace] textarea{font-family:var(--font-fa)}
+h1,h2,h3,h4,strong,b,legend,summary{font-family:inherit}
+h1,h2,h3,h4,.hero h1,.wordmark,.workspace-brand,.brand{letter-spacing:normal}
+.map-popup,.map-live-step,.trip-map-marker span,.leaflet-tooltip,.leaflet-popup-content{font-family:var(--font-fa)}
+body[data-map-workspace] h1,body[data-map-workspace] h2,body[data-map-workspace] h3{font-weight:700;line-height:1.65}
+body[data-map-workspace] p,body[data-map-workspace] li{line-height:1.9}
+body[data-map-workspace] button,body[data-map-workspace] summary{font-weight:500}
+.city-narration p,.voice-guide p{line-height:2}
+@media(max-width:600px){body[data-map-workspace] .workspace-header button{line-height:1.7}body[data-map-workspace] .workspace-trip-cover h1,body[data-map-workspace] .secondary-cover-card h1{line-height:1.7}}

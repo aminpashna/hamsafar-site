@@ -1,0 +1,135 @@
+/* Trip discovery → day overview → personal itinerary editor. */
+body.experience-discovery .secondary-content>main.wrap{max-width:1320px;margin-inline:auto;width:100%;padding:24px 30px 48px}
+body.experience-discovery #experience-results,body.experience-discovery #experience-related-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));columns:auto;gap:22px}
+body.experience-discovery #experience-results>.muted{grid-column:1/-1}
+.experience-trip-card{position:relative;min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--brand-line);border-radius:20px;overflow:hidden;transition:box-shadow .18s,border-color .18s}
+.experience-trip-card:hover{border-color:var(--brand-primary);box-shadow:0 8px 24px #233b340c}
+.experience-trip-link{display:block;flex:1;text-decoration:none;color:var(--brand-ink)}
+.experience-trip-photo{position:relative;overflow:hidden;height:210px;background:var(--brand-soft)}
+.experience-trip-photo .experience-cover{width:100%;height:100%;object-fit:cover;min-height:0;border-radius:0}
+.experience-source-badge{position:absolute;top:12px;right:12px;padding:5px 9px;border-radius:8px;background:#fffffff0;color:var(--brand-primary);font-size:11px}
+.experience-trip-info{padding:18px 18px 12px}
+body.experience-discovery .experience-trip-info h3{font-size:17px;line-height:1.9;margin:3px 0 9px}
+.experience-trip-location,.experience-trip-counts{font-size:12px;color:var(--brand-muted)}
+.experience-trip-info p{margin:6px 0}
+.experience-trip-summary{font-size:13px;line-height:1.9;color:var(--brand-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3.8em}
+.experience-trip-cta{display:block;margin-top:14px;color:var(--brand-primary);font-size:13px;font-weight:700}
+.experience-trip-card>.experience-author{margin:0 18px 16px;padding-top:12px;border-top:1px solid #e7eeea}
+body.experience-plan-reading #experience-detail-content{display:block;grid-template-columns:none}
+body.experience-plan-reading .workspace-section-cover,body.experience-plan-reading .secondary-tabs{display:none}
+.experience-plan-hero{overflow:hidden;border-radius:22px;border:1px solid var(--brand-line);background:#fff;margin-bottom:28px}
+.experience-plan-cover{height:165px;position:relative}
+.experience-plan-cover::after{position:absolute;content:'';inset:55% 0 0;background:linear-gradient(transparent,#fff)}
+.experience-plan-cover .experience-cover{height:100%;min-height:0;width:100%;object-fit:cover}
+.experience-plan-intro{padding:0 26px 22px}
+body.experience-plan-reading .experience-plan-intro h1{font-size:clamp(23px,3vw,30px);line-height:1.7;margin:3px 0 9px}
+.experience-plan-intro p{margin:7px 0}
+.experience-eyebrow{font-size:12px;color:var(--brand-primary);font-weight:700}
+.experience-plan-location{font-size:15px;color:var(--brand-muted)}
+.experience-plan-counts{font-size:13px;color:var(--brand-muted)}
+.experience-plan-intro>.experience-author{margin:12px 0}
+.experience-plan-summary{max-width:760px;line-height:2;font-size:14px}
+.experience-plan-stay{font-size:13px;color:var(--brand-muted)}
+.experience-plan-actions,.experience-editor-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+body.experience-discovery .secondary-content :is(.experience-primary,.experience-secondary,.experience-add-stop,.experience-day-edit){min-height:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid var(--brand-line);border-radius:11px;padding:10px 17px;font-size:13px;line-height:1.7;cursor:pointer;text-decoration:none;background:#fff!important;color:var(--brand-primary)!important;font-weight:500}
+body.experience-discovery .secondary-content .experience-primary{background:var(--brand-primary)!important;color:#fff!important;border-color:var(--brand-primary)}
+body.experience-discovery .secondary-content .experience-secondary:hover{background:var(--brand-soft)!important}
+.experience-plan-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr);gap:28px;margin-bottom:36px;align-items:start}
+body.experience-plan-reading .secondary-content :is(.experience-day-overview,.experience-plan-aside) h2{font-size:20px;margin:0 0 8px}
+.experience-muted{color:var(--brand-muted);font-size:13px;line-height:1.9}
+.experience-day-overview>p{margin:0 0 18px}
+.experience-day-row{border-bottom:1px solid var(--brand-line);padding:14px 0}
+.experience-day-row>summary{display:flex;align-items:center;gap:14px;list-style:none;cursor:pointer}
+.experience-day-row>summary::-webkit-details-marker{display:none}
+.experience-day-thumb{width:72px;height:72px;flex:0 0 72px;overflow:hidden;border-radius:13px}
+.experience-day-thumb .experience-cover{height:100%;width:100%;min-height:0;object-fit:cover}
+.experience-day-meta{display:grid;gap:3px;flex:1;min-width:0}
+.experience-day-meta small{font-size:11px;color:var(--brand-primary);font-weight:700}
+.experience-day-meta strong{font-size:14px;line-height:1.9}
+.experience-day-meta>span{font-size:12px;color:var(--brand-muted);line-height:1.9}
+.experience-day-arrow{color:var(--brand-primary);transition:transform .15s}
+.experience-day-row[open] .experience-day-arrow{transform:rotate(180deg)}
+.experience-day-stops{padding-inline-start:30px;margin:20px 0 12px}
+.experience-day-stops li{padding:6px 4px;font-size:14px}
+.experience-day-stops li p{font-size:12px;color:var(--brand-muted);margin:4px 0}
+.experience-plan-aside{padding:20px;border:1px solid var(--brand-line);border-radius:18px;background:#fff;position:sticky;top:20px}
+.experience-plan-map{display:block;width:100%;height:300px;border:0;border-radius:12px;background:var(--brand-soft)}
+#experience-related{padding-top:20px;border-top:1px solid var(--brand-line)}
+#experience-related>h2{margin-bottom:18px!important}
+.experience-editor-heading{margin-bottom:22px}
+body.experience-plan-editing .experience-editor-heading h1{font-size:24px;margin:16px 0 5px;line-height:1.8}
+.experience-editor-layout{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:22px;align-items:start}
+.experience-editor-panel{min-width:0;background:#fff;border:1px solid var(--brand-line);border-radius:18px;padding:18px}
+.experience-editor-days{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:2px 2px 15px;margin-bottom:10px;scrollbar-width:thin;border-bottom:1px solid var(--brand-line)}
+body.experience-discovery .secondary-content button.experience-editor-tab{min-height:42px;white-space:nowrap;flex-shrink:0;padding:8px 13px;border-radius:10px;border:1px solid transparent;background:var(--brand-soft)!important;color:var(--brand-primary)!important;font-size:13px}
+body.experience-discovery .secondary-content button.experience-editor-tab[aria-selected=true]{background:var(--brand-primary)!important;color:#fff!important}
+body.experience-discovery .experience-editor-day-panel h2{font-size:17px;margin:12px 0 5px}
+.experience-editor-stops{list-style:none;padding:0;margin:18px 0;display:grid;gap:12px}
+.experience-editor-stop{display:flex;align-items:center;gap:10px;border:1px solid var(--brand-line);border-radius:13px;padding:12px;background:#fff;min-width:0}
+.experience-editor-stop.is-selected{border-color:var(--brand-primary);background:var(--brand-soft)}
+.experience-stop-number{flex:0 0 30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-primary);font-size:13px}
+body.experience-discovery .secondary-content button.experience-stop-select{display:grid;gap:5px;flex:1;min-width:0;text-align:start;min-height:44px;padding:0;border:0;border-radius:0;background:transparent!important;color:var(--brand-ink)!important;white-space:normal}
+.experience-stop-select strong{font-size:13px;overflow-wrap:anywhere}
+.experience-stop-select small{font-size:11px;line-height:1.8;font-weight:400;color:var(--brand-muted)}
+body.experience-discovery .secondary-content button.experience-stop-remove{flex:0 0 36px;width:36px;height:44px;min-height:44px;padding:0;border:1px solid #e7d4cd;background:#fff7f3!important;color:#9c4936!important;font-size:22px;border-radius:10px}
+body.experience-discovery .secondary-content .experience-stop-form{margin:0;padding:0;background:transparent;border:0;box-shadow:none}
+body.experience-discovery .secondary-content .experience-add-stop{width:100%;border-style:dashed;margin-bottom:12px}
+.experience-stop-fields{padding:14px;background:var(--brand-soft);border-radius:12px}
+.experience-stop-fields label{display:block;margin-bottom:12px;font-size:13px}
+.experience-stop-fields input{margin-top:5px;width:100%;box-sizing:border-box;min-height:44px}
+.experience-editor-actions{border-top:1px solid var(--brand-line);padding-top:16px}
+.experience-editor-actions>*{flex:1 1 140px}
+.experience-editor-map{position:sticky;top:20px;border:1px solid var(--brand-line);background:#fff;padding:18px;border-radius:18px;min-width:0}
+body.experience-plan-editing .experience-editor-map h2{font-size:16px;margin:0 0 15px}
+.experience-editor-map .experience-plan-map{height:clamp(360px,58vh,650px)}
+.experience-editor-status:not(:empty){position:sticky;bottom:12px;background:var(--brand-soft);border:1px solid var(--brand-line);border-radius:12px;padding:12px 16px;z-index:30;font-size:13px;box-shadow:0 5px 24px #163b2912}
+@media(max-width:1150px){body.experience-discovery #experience-results,body.experience-discovery #experience-related-list{grid-template-columns:repeat(2,minmax(0,1fr))}.experience-editor-layout{grid-template-columns:minmax(260px,1fr) minmax(0,1fr)}.experience-plan-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.experience-editor-layout{grid-template-columns:minmax(0,1fr)}.experience-editor-map{position:static}.experience-editor-map .experience-plan-map{height:280px}}
+@media(max-width:600px){
+ body.experience-discovery .secondary-content>main.wrap{padding:18px 16px 35px}
+ body.experience-discovery #experience-results,body.experience-discovery #experience-related-list{grid-template-columns:minmax(0,1fr);gap:20px}
+ .experience-trip-photo{height:220px}
+ .experience-plan-cover{height:155px}
+ .experience-plan-intro{padding:4px 18px 20px}
+ body.experience-plan-reading .experience-plan-intro h1{font-size:24px}
+ .experience-plan-actions>*{flex:1 1 130px}
+ .experience-day-thumb{width:56px;height:64px;flex-basis:56px}
+ .experience-day-row>summary{gap:10px}
+ .experience-day-meta strong{font-size:13px}
+ .experience-plan-aside{position:static;padding:16px}
+ .experience-plan-map{height:250px}
+ .experience-editor-panel{padding:14px}
+ body.experience-plan-editing .experience-editor-heading h1{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.experience-trip-card,.experience-day-arrow{transition:none}}
+
+.experience-trip-photo>.experience-author{position:absolute;bottom:12px;right:12px;max-width:calc(100% - 24px);background:#fffffff2;padding:6px 10px;border-radius:13px;box-shadow:0 3px 12px #163b2910}
+body.experience-discovery .workspace-mobile-nav .mobile-nav-item span{color:inherit}
+
+/* The discovery gallery uses generous, independent mosaic tiles. */
+body.experience-discovery #experience-results{display:block;columns:2;column-gap:24px}
+body.experience-discovery #experience-results>.experience-trip-card{display:inline-flex;vertical-align:top;width:100%;break-inside:avoid;page-break-inside:avoid;margin:0 0 24px;border-radius:22px}
+body.experience-discovery #experience-results>.muted{column-span:all}
+#experience-results .experience-trip-photo{height:auto;aspect-ratio:4/3}
+#experience-results .experience-trip-photo>.experience-cover{position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
+#experience-results .experience-trip-card:nth-child(4n+1) .experience-trip-photo{aspect-ratio:3/2}
+#experience-results .experience-trip-card:nth-child(4n+2) .experience-trip-photo{aspect-ratio:4/5}
+#experience-results .experience-trip-card:nth-child(4n+3) .experience-trip-photo{aspect-ratio:1}
+#experience-results .experience-trip-card:nth-child(4n) .experience-trip-photo{aspect-ratio:5/4}
+#experience-results .experience-trip-info{padding:20px 22px 22px}
+body.experience-discovery #experience-results .experience-trip-info h3{font-size:19px}
+#experience-results .experience-trip-summary{min-height:0}
+@media(max-width:600px){
+ body.experience-discovery #experience-results{columns:2;column-gap:12px}
+ body.experience-discovery #experience-results>.experience-trip-card{margin-bottom:12px;border-radius:15px}
+ #experience-results .experience-trip-info{padding:11px 10px 13px}
+ body.experience-discovery #experience-results .experience-trip-info h3{font-size:13px;line-height:1.85;margin:4px 0 7px}
+ #experience-results :is(.experience-trip-location,.experience-trip-counts,.experience-trip-summary,.experience-trip-cta){font-size:11px}
+ #experience-results .experience-trip-cta{margin-top:10px}
+ #experience-results .experience-source-badge{top:8px;right:8px;left:8px;width:fit-content;max-width:calc(100% - 16px);font-size:9px;padding:4px 6px}
+ #experience-results .experience-trip-photo>.experience-author{right:7px;bottom:7px;max-width:calc(100% - 14px);padding:5px 6px;gap:5px;border-radius:10px;font-size:10px}
+ #experience-results .experience-author .experience-avatar{width:27px;height:27px;flex-basis:27px;font-size:13px}
+ #experience-results .experience-author>span:not(.experience-avatar){min-width:0;overflow-wrap:anywhere}
+ #experience-results .experience-author small{font-size:8px}
+}
+@media(max-width:359px){body.experience-discovery #experience-results{columns:1}body.experience-discovery #experience-results .experience-trip-info h3{font-size:16px}#experience-results .experience-trip-photo>.experience-author{font-size:12px}}

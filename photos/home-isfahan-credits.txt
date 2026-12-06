@@ -1,0 +1,9 @@
+Si o se pol.jpg — photograph of Si-o-se-pol, Isfahan, Iran.
+Author: Hamid jamshidian (Hamidjamshidian).
+Source: https://commons.wikimedia.org/wiki/File:Si_o_se_pol.jpg
+Original: https://upload.wikimedia.org/wikipedia/commons/1/1c/Si_o_se_pol.jpg
+License: Creative Commons Attribution-ShareAlike 4.0 International.
+License URL: https://creativecommons.org/licenses/by-sa/4.0/
+The home-isfahan.webp and home-isfahan-mobile.webp files are resized WebP versions.
+No retouching or generated elements were added to the photograph. The website adds a separate CSS gradient and uses responsive object-fit framing.
+These image derivatives remain available under CC BY-SA 4.0.
